@@ -12,15 +12,18 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('hunters', function (Blueprint $table) {
-            $table->id();
+            $table->uuid('id')->primary();
+            $table->foreignUuid('user_id')->constrained()->onDelete('cascade');
             $table->string('name');
             $table->string('email')->nullable();
             $table->string('phone')->nullable();
             $table->string('company')->nullable();
             $table->string('source')->default('website'); // e.g., website, referral, ads
-            $table->string('status')->default('lead'); // lead, hot, project, lost
+            $table->string('github_profile')->nullable();
+            $table->string('portfolio_url')->nullable();
+            $table->decimal('rating', 3, 2)->default(0);
+            $table->string('status')->default('candidate'); // candidate, approved, active, blacklisted
             $table->text('notes')->nullable();
-            $table->decimal('potential_value', 15, 2)->default(0);
             $table->timestamps();
             $table->softDeletes();
         });

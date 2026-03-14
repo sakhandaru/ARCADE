@@ -13,18 +13,18 @@ export default function Header() {
                 </Link>
 
                 <nav className="hidden md:flex gap-8 pointer-events-auto">
-                    <Link href="/about" className="hover:opacity-70 font-azeret text-sm uppercase tracking-widest">
+                    <Link href="/about" className="hover:opacity-70 font-azeret text-sm">
                         About
                     </Link>
                     <Link
                         href="/growth-compass"
-                        className="hover:opacity-70 font-azeret text-sm uppercase tracking-widest"
+                        className="hover:opacity-70 font-azeret text-sm"
                     >
                         Growth Compass
                     </Link>
                     <Link
                         href="/portfolio"
-                        className="hover:opacity-70 font-azeret text-sm uppercase tracking-widest"
+                        className="hover:opacity-70 font-azeret text-sm"
                     >
                         Portfolio
                     </Link>

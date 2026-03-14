@@ -72,8 +72,13 @@ export default function Sidebar() {
         }
     }, [isOpen]);
 
-    const scrollToTop = () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+    const handleBackToTop = () => {
+        if (url === '/') {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+            // If on a sub-page, navigate to home (which will start at top)
+            window.location.href = '/';
+        }
     };
 
     const menuLinks = [
@@ -84,6 +89,7 @@ export default function Sidebar() {
         { name: "Portfolio", href: "/portfolio" },
         { name: "Artikel", href: "/articles" },
         { name: "Contact", href: "/contact" },
+        { name: "Admin", href: "/admin" },
     ];
 
     return (
@@ -106,20 +112,20 @@ export default function Sidebar() {
                             <span className="w-8 h-[2px] bg-white transition-all duration-300 group-hover:w-6" />
                             <span className="w-6 h-[2px] bg-white transition-all duration-300 group-hover:w-8" />
                         </div>
-                        <span className="font-azeret text-[10px] uppercase tracking-widest rotate-90 origin-center whitespace-nowrap translate-y-2">
+                        <span className="font-azeret text-xs uppercase tracking-widest rotate-90 origin-center whitespace-nowrap translate-y-2">
                             Menu
                         </span>
                     </button>
 
                     <button
-                        onClick={scrollToTop}
-                        className="group flex flex-col items-center gap-4 opacity-50 hover:opacity-100 transition-opacity duration-300"
+                        onClick={handleBackToTop}
+                        className="group flex flex-col items-center gap-4 opacity-50 hover:opacity-100 transition-opacity duration-300 pointer-events-auto"
                     >
                         <div className="w-8 h-8 border-2 border-white/30 rounded-full flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all text-sm mb-5">
                             ↑
                         </div>
-                        <span className="font-azeret text-[10px] uppercase tracking-widest rotate-90 origin-center whitespace-nowrap translate-y-2">
-                            Atas
+                        <span className="font-azeret text-xs uppercase tracking-widest rotate-90 origin-center whitespace-nowrap translate-y-2">
+                            Ke Atas
                         </span>
                     </button>
                 </div>
@@ -130,6 +136,10 @@ export default function Sidebar() {
                 onClick={() => setIsOpen(false)}
                 className="fixed inset-0 bg-black/60 z-60 opacity-0 pointer-events-none transition-opacity cursor-pointer flex items-center justify-center md:justify-start md:pl-20"
             >
+                <span className="hidden md:block font-azeret text-xs text-white/50 uppercase tracking-widest pointer-events-none">
+                    Kode Promo: JNR5173
+                    <br /> <span className="">digunakan saat konsultasi</span>
+                </span>
                 <div
                     ref={sidebarRef}
                     onClick={(e) => e.stopPropagation()}
@@ -153,14 +163,29 @@ export default function Sidebar() {
                             <div className="grid grid-cols-2 gap-8">
                                 <div>
                                     <h3 className="text-[10px] font-azeret text-neutral-500 uppercase tracking-widest mb-4">Address</h3>
-                                    <p className="font-azeret text-xs text-neutral-300 leading-relaxed uppercase">Semarang, Indonesia</p>
+                                    <p className="font-azeret text-xs text-neutral-300 leading-relaxed">
+                                        Semarang, Central Java
+                                        <br />
+                                        Indonesia
+                                    </p>
                                 </div>
                                 <div>
                                     <h3 className="text-[10px] font-azeret text-neutral-500 uppercase tracking-widest mb-4">Contact</h3>
-                                    <div className="flex flex-col gap-2 font-azeret text-xs text-neutral-300 uppercase">
-                                        <a href="mailto:hello@arcipta.com" className="hover:text-white">Email</a>
-                                        <a href="#" className="hover:text-white">WhatsApp</a>
+                                    <div className="flex flex-col gap-2 font-azeret text-xs text-neutral-300">
+                                        <a href="mailto:hello@arcipta.com" className="hover:text-white transition-colors">Email</a>
+                                        <a href="#" className="hover:text-white transition-colors">WhatsApp</a>
                                     </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 className="text-[10px] font-azeret text-neutral-500 uppercase tracking-widest mb-4">Socials</h3>
+                                <div className="flex flex-wrap gap-x-6 gap-y-2 font-azeret text-xs text-neutral-300">
+                                    {["LinkedIn", "Instagram", "X (Twitter)", "TikTok"].map((social) => (
+                                        <a key={social} href="#" className="hover:text-white transition-colors">
+                                            {social}
+                                        </a>
+                                    ))}
                                 </div>
                             </div>
                         </div>

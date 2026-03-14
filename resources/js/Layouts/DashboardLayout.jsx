@@ -10,8 +10,11 @@ import {
     LogOut,
     Menu,
     X,
-    ChevronRight
+    ChevronRight,
+    Building2,
+    Briefcase
 } from 'lucide-react';
+import RoleSwitcher from '../Components/Dev/RoleSwitcher';
 import GSAPRegistry from '@/lib/GSAPRegistry';
 
 export default function DashboardLayout({ children }) {
@@ -19,11 +22,13 @@ export default function DashboardLayout({ children }) {
     const { url } = usePage();
 
     const navigation = [
-        { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-        { name: 'Hunters (CRM)', href: '/dashboard/hunters', icon: Users },
-        { name: 'Invoices', href: '/dashboard/invoices', icon: Receipt },
-        { name: 'Payroll', href: '/dashboard/payroll', icon: CreditCard },
-        { name: 'SOPs', href: '/dashboard/sops', icon: BookOpen },
+        { name: 'Dashboard', href: '/admin', icon: LayoutDashboard },
+        { name: 'Clients', href: '/admin/clients', icon: Building2 },
+        { name: 'Projects', href: '/admin/projects', icon: Briefcase },
+        { name: 'Hunters (CRM)', href: '/admin/hunters', icon: Users },
+        { name: 'Invoices', href: '/admin/invoices', icon: Receipt },
+        { name: 'Payroll', href: '/admin/payroll', icon: CreditCard },
+        { name: 'SOPs', href: '/admin/sops', icon: BookOpen },
     ];
 
     return (
@@ -39,7 +44,9 @@ export default function DashboardLayout({ children }) {
 
                     <nav className="flex-1 px-4 space-y-2 mt-4">
                         {navigation.map((item) => {
-                            const isActive = url.startsWith(item.href);
+                            const isActive = item.href === '/admin' 
+                                ? url === '/admin' || url === '/admin/'
+                                : url.startsWith(item.href);
                             return (
                                 <Link
                                     key={item.name}
@@ -59,7 +66,8 @@ export default function DashboardLayout({ children }) {
                         })}
                     </nav>
 
-                    <div className="p-4 border-t border-white/5">
+                    <div className="p-4 border-t border-white/5 space-y-4">
+                        <RoleSwitcher />
                         <button className="flex items-center gap-3 w-full px-4 py-3 text-white/40 hover:text-white hover:bg-white/5 rounded-xl transition-all font-azeret text-xs uppercase tracking-widest">
                             <LogOut className="w-5 h-5" />
                             <span>Sign Out</span>

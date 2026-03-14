@@ -12,13 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('s_o_p_s', function (Blueprint $table) {
-            $table->id();
+            $table->uuid('id')->primary();
             $table->string('title');
             $table->string('slug')->unique();
             $table->string('category')->default('general');
             $table->longText('content');
             $table->integer('version')->default(1);
-            $table->foreignId('author_id')->constrained('users');
+            $table->foreignUuid('author_id')->constrained('users');
             $table->timestamps();
             $table->softDeletes();
         });

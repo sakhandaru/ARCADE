@@ -11,7 +11,7 @@ export default function Index({ stats }) {
             <div className="space-y-10">
                 <header>
                     <h1 className="text-3xl font-bold font-creato uppercase tracking-tight">Executive Summary</h1>
-                    <p className="text-white/40 font-azeret text-xs uppercase tracking-widest mt-2">March 13, 2026 — Welcome back, Commander.</p>
+                    <p className="text-white/40 font-azeret text-xs uppercase tracking-widest mt-2">{new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })} — Welcome back, Commander.</p>
                 </header>
 
                 {/* Stats Grid */}

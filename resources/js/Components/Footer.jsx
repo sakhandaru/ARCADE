@@ -49,7 +49,7 @@ export default function Footer() {
     return (
         <footer
             ref={footerRef}
-            className="bg-black text-white pt-24 pb-12 px-6 overflow-hidden border-t border-white/5"
+            className="bg-background text-white pt-24 pb-12 px-6 overflow-hidden border-t border-white/5"
         >
             <div className="max-w-[1440px] mx-auto">
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-20">
@@ -62,7 +62,7 @@ export default function Footer() {
                                 Arcipta.com
                             </h2>
                         </div>
-                        <p className="font-azeret text-neutral-500 max-w-sm leading-relaxed uppercase text-sm tracking-wide">
+                        <p className="font-azeret text-neutral-500 max-w-sm leading-relaxed text-sm tracking-wide">
                             We design digital futures, not just code. Level up your business direction with us.
                         </p>
                     </div>
@@ -72,7 +72,7 @@ export default function Footer() {
                         <ul className="flex flex-col gap-3">
                             {navLinks.map((link) => (
                                 <li key={link.name}>
-                                    <Link href={link.href} className="font-azeret text-xs uppercase tracking-widest hover:text-[#FF6B00] transition-colors duration-300">
+                                    <Link href={link.href} className="font-azeret text-xs tracking-widest hover:text-[#FF6B00] transition-colors duration-300">
                                         {link.name}
                                     </Link>
                                 </li>
@@ -85,7 +85,7 @@ export default function Footer() {
                         <ul className="flex flex-col gap-3">
                             {socialLinks.map((social) => (
                                 <li key={social.name}>
-                    <a href={social.href} className="group flex items-center gap-2 font-azeret text-xs uppercase tracking-widest hover:text-[#FF6B00] transition-colors duration-300">
+                    <a href={social.href} className="group flex items-center gap-2 font-azeret text-xs tracking-widest hover:text-[#FF6B00] transition-colors duration-300">
                         <span className="w-0 h-px bg-[#FF6B00] transition-all duration-300 group-hover:w-3"></span>
                         {social.name}
                     </a>
@@ -96,7 +96,7 @@ export default function Footer() {
 
                     <div className="md:col-span-3 footer-column">
                         <h3 className="text-[10px] font-azeret text-neutral-600 uppercase tracking-[0.2em] mb-6">Contact</h3>
-                        <div className="flex flex-col gap-6 font-azeret text-xs uppercase tracking-widest">
+                        <div className="flex flex-col gap-6 font-azeret text-xs tracking-widest">
                             <div>
                                 <p className="text-neutral-500 mb-1 italic">Address</p>
                                 <p>Semarang, Central Java, Indonesia</p>
@@ -109,7 +109,7 @@ export default function Footer() {
                     </div>
                 </div>
                 <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
-                    <p className="font-azeret text-[10px] text-neutral-700 uppercase tracking-[0.3em]">
+                    <p className="font-azeret text-[10px] text-neutral-700 tracking-[0.3em]">
                         © 2025 Arcipta Digital Agency. All rights reserved.
                     </p>
                 </div>

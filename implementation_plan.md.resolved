@@ -1,0 +1,37 @@
+# Roadmap Implementasi Master ARCADE
+
+Roadmap ini merinci strategi pembangunan **ARCADE (Arcipta Resource, Collaboration And Development Environment)**.
+
+> [!IMPORTANT]
+> **STRATEGI PENGEMBANGAN (Pengujian Tanpa Auth)**:
+> Untuk memastikan pengujian dan iterasi yang cepat, kita akan menggunakan pendekatan **Mock-Auth** di awal. Role (Admin, PM, Dev, Hunter) akan diimplementasikan sebagai layer logika, tetapi layar login standar akan dilewati (bypassed) hingga Fase 5 untuk menghindari hambatan saat pengujian.
+
+## Modul Fase Detail
+
+Klik setiap fase untuk detail teknis lengkap, risiko, dan parameter keberhasilan:
+
+1.  ### [Fase 1: Pondasi Inti (Arsitektur & Mock RBAC)](file:///Users/mymac/.gemini/antigravity/brain/58d60971-9b6a-4df2-beee-6723dedb09f2/phase_1_core_foundation.md)
+    *Arsitektur DB, Mock Role, dan CRUD Proyek.*
+
+2.  ### [Fase 2: Sistem Operasional (Pelacakan Harian)](file:///Users/mymac/.gemini/antigravity/brain/58d60971-9b6a-4df2-beee-6723dedb09f2/phase_2_operational_system.md)
+    *Kanban Board, Siklus Milestone, dan Pelacakan Tugas.*
+
+3.  ### [Fase 3: Kecerdasan Engineering (Sinkronisasi Git)](file:///Users/mymac/.gemini/antigravity/brain/58d60971-9b6a-4df2-beee-6723dedb09f2/phase_3_engineering_intelligence.md)
+    *GitHub Webhook, Auto-Timeline, dan Pemetaan Repo-Proyek.*
+
+4.  ### [Fase 4: Ekonomi Hunter & Klien](file:///Users/mymac/.gemini/antigravity/brain/58d60971-9b6a-4df2-beee-6723dedb09f2/phase_4_hunter_economy.md)
+    *Ranking Hunter, Batasan Keamanan, dan CRM Klien.*
+
+5.  ### [Fase 5: Pengetahuan & Analitik](file:///Users/mymac/.gemini/antigravity/brain/58d60971-9b6a-4df2-beee-6723dedb09f2/phase_5_knowledge_analytics.md)
+    *Wiki Perusahaan, Dashboard Eksekutif, dan Pengerasan Auth Akhir.*
+
+---
+
+## Rencana Verifikasi
+
+### Audit Teknis
+- Verifikasi "Isolasi Hunter" (Uji dengan role Hunter untuk memastikan data klien tersembunyi).
+- Verifikasi sinkronisasi Git dengan melakukan mock-push commit.
+
+### Walkthrough UX
+- Pengujian langkah demi langkah untuk 4 persona pengguna (Admin, PM, Dev, Hunter).

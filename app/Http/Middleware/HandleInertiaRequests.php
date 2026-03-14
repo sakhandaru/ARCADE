@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -37,7 +38,12 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
-            //
+            'auth' => [
+                'user' => $request->user()?->load('role'),
+            ],
+            'dev' => [
+                'mock_users' => User::where('email', 'like', '%@arcade.test')->with('role')->get(),
+            ],
         ];
     }
 }

@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('invoices', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('hunter_id')->constrained('hunters')->onDelete('cascade');
+            $table->uuid('id')->primary();
+            $table->foreignUuid('hunter_id')->constrained('hunters')->onDelete('cascade');
             $table->string('invoice_number')->unique();
             $table->decimal('amount', 15, 2);
             $table->string('status')->default('draft'); // draft, sent, paid, overdue
