@@ -12,6 +12,8 @@ class SOPSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        \App\Models\SOP::factory()
+            ->count(15)
+            ->create();
     }
 }

@@ -1,0 +1,1845 @@
+
+
+=== Page 1 ===
+🌅
+Draft ARCADE (Arcipta
+Resource, Collaboration And
+Development Environment)
+Created time
+tag 🏢  Project
+Project ARCADE
+Areas 🌻Arcipta.com
+Checkbox
+! System Philosophy — ARCADE
+What is ARCADE
+ARCADE Arcipta Resource, Collaboration And Development Environment)
+adalah Company Operating System yang dirancang untuk mengelola seluruh
+operasi engineering di Arcipta.
+ARCADE bukan hanya alat manajemen task atau project, tetapi sistem terintegrasi
+yang menghubungkan:
+project management
+engineering workflow
+hunter outsourcing network
+client relationship
+company knowledge
+ M a rc h  1 3 , 2 0 2 6  1 0 5 0  P M
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+1
+
+=== Page 2 ===
+dalam satu platform operasional.
+Tujuan utamanya adalah memastikan tim dapat menangani banyak project dan
+kolaborator eksternal tanpa kehilangan kontrol, kualitas, dan keamanan data.
+Why ARCADE Exists
+Arcipta memiliki model kerja yang berbeda dari banyak software house lain.
+Karakteristik utama tim:
+tim inti kecil namun sangat kolaboratif
+banyak project berjalan paralel
+sebagian pekerjaan didelegasikan ke developer outsourcing (hunter)
+standar kualitas tinggi dan disiplin deadline
+Seiring bertambahnya project dan hunter, muncul beberapa risiko operasional:
+disorganisasi task
+komunikasi tidak terpusat
+monitoring hunter sulit
+data client tersebar
+knowledge perusahaan hilang
+Tool umum seperti issue tracker atau chat platform tidak dirancang untuk
+mengelola struktur kerja seperti ini secara menyeluruh.
+ARCADE dibuat untuk mengatasi masalah tersebut dengan membangun satu
+sistem pusat yang menjadi operational brain perusahaan.
+Core Objectives
+ARCADE dibangun untuk mencapai lima tujuan utama:
+1. Operational Clarity
+Semua aktivitas project dapat terlihat dengan jelas:
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+2
+
+=== Page 3 ===
+siapa mengerjakan apa
+deadline apa yang mendekat
+progress project
+2. Controlled Outsourcing
+Hunter dapat membantu pengerjaan project tanpa membahayakan:
+data client
+informasi internal
+arsitektur sistem
+ARCADE memastikan hunter hanya mengakses task yang diberikan.
+3. Developer-First Workflow
+Developer tetap bekerja menggunakan tools engineering standar seperti:
+GitHub
+ARCADE tidak menggantikan workflow developer, tetapi menghubungkan
+aktivitas coding dengan manajemen project.
+4. Company Knowledge Preservation
+Seluruh pengalaman teknis perusahaan disimpan dalam:
+knowledge base
+deployment guides
+engineering decisions
+troubleshooting
+Ini mencegah hilangnya pengetahuan saat project selesai atau anggota tim
+berubah.
+5. Scalable Company Operations
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+3
+
+=== Page 4 ===
+Dengan ARCADE, Arcipta dapat:
+menangani lebih banyak project
+mengelola lebih banyak hunter
+mempertahankan kualitas kerja
+tanpa meningkatkan kompleksitas operasional secara drastis.
+How ARCADE Is Different From Typical
+Tools
+ARCADE tidak dimaksudkan untuk menggantikan semua tools populer, tetapi
+untuk menjadi pusat koordinasi operasi perusahaan.
+Contoh perbandingan:
+Tool Fokus
+Jira issue tracking untuk tim engineering
+Linear task management developer
+ARCADE operational system untuk software house dengan outsourcing model
+Perbedaan utama ARCADE
+1. Built for Hybrid Team Structure
+Sebagian anggota adalah core team, sebagian adalah hunter.
+ARCADE dirancang dengan kontrol akses berbasis project untuk model ini.
+2. Integrated Hunter Network
+Hunter bukan sekadar user biasa.
+ARCADE mengelola:
+hunter database
+skill tracking
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+4
+
+=== Page 5 ===
+project assignment
+performance review
+3. Company Knowledge as First-Class System
+Knowledge base bukan fitur tambahan, tetapi bagian inti sistem.
+4. Git-Centered Development
+Aktivitas development tetap berada di:
+GitHub
+ARCADE hanya menjadi layer koordinasi dan observasi.
+5. Project-Centric Security
+Semua akses sistem mengikuti prinsip:
+User only sees what belongs to their project
+Ini memungkinkan kolaborasi dengan banyak hunter tanpa risiko kebocoran data.
+The Long-Term Vision
+Dalam jangka panjang, ARCADE diharapkan berkembang menjadi fondasi
+operasional Arcipta untuk:
+project management
+engineering coordination
+outsourcing network
+company knowledge
+client collaboration
+Dengan sistem ini, Arcipta dapat berkembang dari tim kecil menjadi organisasi
+engineering yang mampu menangani puluhan hingga ratusan project secara
+paralel tanpa kehilangan efisiensi dan kualitas.
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+5
+
+=== Page 6 ===
+Prinsip Utama ARCADE
+Setiap pengembangan fitur ARCADE harus mengikuti prinsip berikut:
+Developer-first workflow
+Git remains the source of truth
+Simple systems over complex systems
+Project-based access control
+Security for client data
+Jika sebuah fitur melanggar prinsip ini, maka fitur tersebut harus dipertimbangkan
+kembali.
+! Struktur Blueprint Fungsional ARCADE
+Ini yang akan kita bangun bertahap.
+1. System Philosophy
+2. User Roles
+3. Core System Objects
+4. Project Lifecycle
+5. Task Lifecycle
+6. Development Workflow
+7. Hunter Workflow
+8. Client Workflow
+9. Knowledge Workflow
+10. Analytics & Monitoring
+Ini nanti akan menjelaskan bagaimana sistem digunakan dari hari ke hari.
+1. Core System Objects (Sangat Penting)
+Sebelum masuk workflow, kita harus definisikan objek utama dalam sistem.
+ARCADE sebenarnya hanya berputar pada beberapa entitas utama.
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+6
+
+=== Page 7 ===
+Client
+Project
+Milestone
+Task
+User
+Repository
+Hunter
+Document
+Saya jelaskan hubungan besarnya.
+Client
+Client adalah perusahaan yang menggunakan jasa Arcipta.
+Contoh data:
+PT Alpha
+PT Beta
+Startup Gamma
+Client bisa memiliki banyak project.
+Client
+ ├ Project A
+ ├ Project B
+ └ Project C
+Project
+Project adalah pekerjaan untuk client.
+Contoh:
+Website company profile
+Mobile app marketplace
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+7
+
+=== Page 8 ===
+Internal dashboard
+Setiap project memiliki:
+team
+milestones
+tasks
+repository
+documents
+Milestone
+Milestone adalah fase besar project.
+Contoh:
+Milestone 1
+Landing Page
+Milestone 2
+Authentication
+Milestone 3
+Dashboard
+Milestone membantu mengontrol progress project.
+Task
+Task adalah unit kerja terkecil.
+Semua pekerjaan developer harus berupa task.
+Contoh:
+Create login API
+Create login UI
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+8
+
+=== Page 9 ===
+Add middleware auth
+Fix dashboard bug
+Task memiliki:
+assignee
+status
+priority
+deadline
+repository
+User
+User adalah semua orang yang memiliki akun.
+User bisa berupa:
+core developer
+project manager
+hunter
+admin
+Repository
+Repository adalah tempat source code.
+Biasanya di:
+GitHub
+GitLab
+Repository dihubungkan dengan project.
+Project
+ └ Repository
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+9
+
+=== Page 10 ===
+Hunter
+Hunter adalah developer outsourcing.
+Hunter dapat:
+assigned tasks
+push commits
+submit pull request
+Hunter tidak memiliki akses penuh sistem.
+Document
+Document adalah file penting.
+Contoh:
+proposal
+contract
+design
+api documentation
+deployment guide
+Relasi objek ARCADE
+Ini gambaran paling sederhana.
+Client
+ └ Project
+      ├ Milestones
+      │     └ Tasks
+      │
+      ├ Team Members
+      │
+      ├ Repository
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+10
+
+=== Page 11 ===
+      │
+      └ Documents
+Ini adalah jantung sistem ARCADE.
+Kalau model ini jelas, seluruh sistem akan konsisten.
+2. Project Lifecycle (cara project hidup di
+sistem)
+Ini penting supaya timmu tahu bagaimana project berjalan di ARCADE.
+Project memiliki status:
+Draft
+Active
+On Hold
+Maintenance
+Completed
+Archived
+Draft
+Project baru dibuat.
+Biasanya masih:
+diskusi
+planning
+belum mulai development
+Active
+Project sedang berjalan.
+Task mulai dikerjakan.
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+11
+
+=== Page 12 ===
+On Hold
+Project dihentikan sementara.
+Contoh:
+client menunda
+menunggu revisi
+Maintenance
+Project sudah live tapi masih ada:
+bug fix
+feature kecil
+Completed
+Project selesai.
+Archived
+Project lama disimpan sebagai arsip.
+3. Task Lifecycle
+Ini workflow paling sering digunakan developer.
+Status task:
+Backlog
+Ready
+In Progress
+Review
+Testing
+Done
+Blocked
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+12
+
+=== Page 13 ===
+Backlog
+Task sudah dibuat tapi belum diprioritaskan.
+Ready
+Task siap dikerjakan developer.
+In Progress
+Developer sedang mengerjakan.
+Review
+Code sudah selesai.
+Menunggu review.
+Testing
+Sudah merge, menunggu QA.
+Done
+Task selesai.
+Blocked
+Task tidak bisa dilanjutkan.
+4. Development Workflow
+Development workflow ARCADE harus mengikuti prinsip:
+developer tetap bekerja di GitHub
+ARCADE hanya menghubungkan task ↔  activity code
+Workflow inti:
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+13
+
+=== Page 14 ===
+Task → Branch → Commit → Pull Request → Review → Merge → Depl
+oy
+Step 1 — Task Creation
+Semua pekerjaan harus dimulai dari task.
+Task dibuat oleh:
+Project Manager
+Core Team
+Contoh:
+Task #142
+Create Login API
+Project: Alpha Dashboard
+Priority: High
+Deadline: 3 days
+Assignee: Andi
+Task ini otomatis muncul di task board project.
+Step 2 — Developer Assignment
+Developer mengambil task.
+Contoh:
+Task #142
+Assigned to: Andi
+Jika hunter:
+Task #143
+Assigned to: Hunter B
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+14
+
+=== Page 15 ===
+Supervisor: Rifqi
+Supervisor penting untuk kontrol kualitas.
+Step 3 — Branch Creation
+Developer membuat branch di repository.
+Convention yang direkomendasikan:
+feature/{task_id}-{short-name}
+Contoh:
+feature/142-login-api
+Branch naming ini penting karena ARCADE bisa mendeteksi hubungan branch
+dengan task.
+Step 4 — Development
+Developer bekerja seperti biasa.
+Workflow:
+git checkout -b feature/142-login-api
+git commit
+git push
+Commit message sebaiknya mengandung task ID.
+Contoh:
+feat: login endpoint (#142)
+Step 5 — Git Activity Sync
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+15
+
+=== Page 16 ===
+GitHub akan mengirim webhook ke ARCADE ketika ada event.
+Contoh event:
+push
+pull_request
+merge
+ARCADE akan mencatat activity.
+Contoh timeline task:
+10:22 Branch created
+10:30 Commit pushed
+11:10 Pull request opened
+Ini membuat activity log project otomatis.
+Step 6 — Pull Request
+Developer membuka PR di GitHub.
+Reviewer biasanya:
+Core team
+Project manager
+PR status:
+Open
+Changes Requested
+Approved
+Merged
+ARCADE membaca status ini dan menampilkan di task.
+Contoh:
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+16
+
+=== Page 17 ===
+Task #142
+Branch: feature/142-login-api
+Commits: 6
+PR: Open
+Step 7 — Code Review
+Reviewer memberikan feedback.
+Jika perlu perubahan:
+Changes requested
+Developer melakukan commit tambahan.
+Step 8 — Merge
+Jika PR approved:
+PR → merged
+ARCADE otomatis mengubah task status:
+Review → Testing
+Step 9 — Testing
+QA atau PM melakukan testing.
+Jika bug ditemukan:
+Bug task baru dibuat
+Contoh:
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+17
+
+=== Page 18 ===
+Task #145
+Fix login error when password incorrect
+Step 10 — Completion
+Jika testing lolos:
+Task status → Done
+Progress milestone otomatis bertambah.
+Contoh Timeline Task
+Ini contoh bagaimana satu task terlihat di ARCADE.
+Task #142 — Create Login API
+10:10 Task created
+10:25 Assigned to Andi
+10:32 Branch created
+10:40 Commit pushed
+11:02 Commit pushed
+11:15 Pull request opened
+11:40 Review approved
+11:50 PR merged
+12:30 Testing passed
+12:40 Task completed
+Ini membuat history pekerjaan sangat jelas.
+5. Project Team Model
+Project tidak selalu dikerjakan oleh orang yang sama.
+Tim ARCADE harus fleksibel.
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+18
+
+=== Page 19 ===
+Struktur:
+Project Team
+├ Project Manager
+├ Core Developers
+└ Hunters
+Contoh:
+Project Alpha
+PM
+Rifqi
+Developers
+Andi
+Rudi
+Hunters
+Hunter A
+Hunter B
+Role dalam project
+Setiap anggota memiliki role dalam project.
+PM
+Developer
+Reviewer
+Hunter
+Ini berbeda dengan role global user.
+6. Hunter Workflow
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+19
+
+=== Page 20 ===
+Hunter adalah bagian unik sistemmu.
+Workflow hunter harus jelas.
+Step 1 — Hunter Registration
+Hunter masuk dari website.
+Submit:
+CV
+Portfolio
+Skills
+GitHub profile
+Masuk ke Hunter Candidate Pool.
+Step 2 — Hunter Evaluation
+Tim melakukan seleksi:
+portfolio review
+technical interview
+trial task
+Status hunter:
+Candidate
+Approved
+Active
+Blacklisted
+Step 3 — Hunter Assignment
+Jika ada project yang membutuhkan bantuan:
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+20
+
+=== Page 21 ===
+Hunter → assigned to project
+Contoh:
+Hunter B
+Project: Alpha Dashboard
+Task scope: UI components
+Step 4 — Work Monitoring
+Hunter bekerja seperti developer biasa.
+Namun performa dicatat.
+Metrics:
+tasks completed
+deadline compliance
+bug rate
+PR rejection rate
+Ini membantu memilih hunter terbaik.
+Step 5 — Hunter Rating
+Setelah project selesai:
+PM memberi rating
+Contoh:
+Hunter B
+Rating: 4.5 / 5
+Notes: Good communication
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+21
+
+=== Page 22 ===
+7. Client Workflow
+ARCADE juga menyimpan hubungan dengan client.
+Client Onboarding
+Client masuk dari:
+website inquiry
+direct contact
+referral
+Data client dibuat.
+Client
+Company name
+Contact person
+Email
+Phone
+Notes
+Project Proposal
+Project dibuat dengan status:
+Draft
+Biasanya masih:
+proposal
+estimation
+discussion
+Contract
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+22
+
+=== Page 23 ===
+Setelah deal:
+Project → Active
+Dokumen disimpan:
+contract
+proposal
+scope
+Delivery
+Ketika milestone selesai:
+Deliverables disimpan.
+source code
+documentation
+deployment link
+Maintenance
+Setelah launch:
+Project masuk mode:
+Maintenance
+Task maintenance tetap masuk ARCADE.
+8. Knowledge Workflow
+Knowledge adalah aset perusahaan.
+ARCADE harus menyimpan:
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+23
+
+=== Page 24 ===
+deployment guides
+coding standards
+architecture decisions
+common bugs
+solutions
+Contoh struktur:
+Knowledge Base
+├ Engineering
+├ Deployment
+├ Security
+├ Project Playbooks
+└ Troubleshooting
+9. Analytics Dashboard
+Dashboard membantu melihat kondisi perusahaan.
+Contoh:
+Project Overview
+Active projects: 12
+Completed this month: 3
+Delayed: 1
+Developer Activity
+Commits today: 34
+Open PR: 7
+Merged PR: 15
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+24
+
+=== Page 25 ===
+Hunter Performance
+Hunter A
+Tasks completed: 12
+Bug rate: 3%
+Sampai sini kita sudah punya:
+✔  Filosofi sistem
+✔  Objects sistem
+✔  Project lifecycle
+✔  Task lifecycle
+✔  Development workflow
+✔  Hunter workflow
+✔  Client workflow
+✔  Knowledge workflow
+! Bagian berikutnya, struktur modul secara
+lebih konkret
+Navigation structure
+Dashboard layout
+Project page
+Task board
+Hunter panel
+Client panel
+Knowledge page
+1. Global Navigation Structure
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+25
+
+=== Page 26 ===
+Struktur menu utama ARCADE harus sederhana tetapi kuat.
+Saya sarankan model sidebar seperti ini:
+Dashboard
+Projects
+Tasks
+Clients
+Hunters
+Repositories
+Knowledge
+Documents
+Analytics
+Administration
+Kita bahas satu per satu secara fungsional.
+2. Dashboard Module
+Dashboard adalah control center perusahaan.
+Begitu user login, halaman pertama yang terlihat adalah ringkasan aktivitas
+perusahaan.
+Informasi utama
+Dashboard harus menampilkan:
+Active Projects
+Tasks Today
+Open Pull Requests
+Recent Commits
+Hunter Activity
+Deadlines
+Integrasi aktivitas developer berasal dari:
+GitHub
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+26
+
+=== Page 27 ===
+Komponen dashboard
+Contoh layout:
+[ Company Overview ]
+Active Projects: 12
+Hunters Active: 5
+Tasks Completed Today: 23
+----------------------------
+[ Project Activity ]
+Alpha Dashboard
+Progress: 68%
+Tasks due today: 3
+Beta Mobile App
+Progress: 42%
+----------------------------
+[ Git Activity ]
+Latest commits
+Open pull requests
+Merged today
+----------------------------
+[ Alerts ]
+⚠ Deadline approaching
+⚠ Task blocked
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+27
+
+=== Page 28 ===
+Dashboard harus menjawab:
+“Apa yang sedang terjadi di perusahaan hari ini?”
+3. Projects Module
+Ini modul paling penting.
+Projects adalah pusat operasional kerja.
+Menu:
+Projects
+ ├ All Projects
+ ├ Active
+ ├ Maintenance
+ └ Archived
+Project Detail Page
+Ketika membuka project, halaman harus memiliki tab seperti ini:
+Overview
+Tasks
+Team
+Repository
+Documents
+Milestones
+Activity
+Project Overview
+Berisi ringkasan:
+Client
+Status
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+28
+
+=== Page 29 ===
+Deadline
+Progress
+Team Members
+Repository
+Project Tasks
+Task board untuk project.
+Layout seperti kanban:
+Backlog
+Ready
+In Progress
+Review
+Testing
+Done
+Mirip tool seperti:
+Jira
+Linear
+Project Team
+Berisi anggota tim.
+Contoh:
+Project Manager
+Rifqi
+Developers
+Andi
+Rudi
+Hunters
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+29
+
+=== Page 30 ===
+Hunter A
+Hunter B
+Repository
+Menampilkan informasi repository.
+Contoh:
+Repository: github.com/arcipta/alpha-dashboard
+Default branch: main
+Recent commits
+Open pull requests
+Terintegrasi dengan:
+GitHub
+Milestones
+Milestone list:
+M1 - Landing Page
+M2 - Authentication
+M3 - Dashboard
+Progress milestone dihitung dari task.
+Activity
+Timeline project.
+Contoh:
+Task created
+PR opened
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+30
+
+=== Page 31 ===
+PR merged
+Hunter assigned
+Document uploaded
+Ini membantu audit aktivitas project.
+4. Tasks Module
+Walaupun task ada di project, tetap perlu global task view.
+Menu:
+My Tasks
+Team Tasks
+All Tasks
+My Tasks
+Task yang ditugaskan ke user.
+Contoh:
+Task #142
+Create login API
+Deadline: Tomorrow
+Project: Alpha Dashboard
+Team Tasks
+Melihat task anggota tim.
+Digunakan oleh PM.
+Task Detail Page
+Halaman task harus lengkap.
+Isi:
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+31
+
+=== Page 32 ===
+Task title
+Description
+Assignee
+Status
+Deadline
+Priority
+Linked repository
+Linked PR
+Activity timeline
+5. Clients Module
+ARCADE juga berfungsi sebagai client database.
+Menu:
+Clients
+ ├ All Clients
+ ├ Active Clients
+ └ Archived
+Client Profile
+Contoh isi halaman client:
+Company Name
+Contact Person
+Email
+Phone
+Projects
+Documents
+Notes
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+32
+
+=== Page 33 ===
+Client Projects
+Menampilkan semua project milik client.
+PT Alpha
+Projects
+- Alpha Dashboard
+- Alpha Mobile App
+6. Hunters Module
+Ini modul yang sangat unik untuk perusahaanmu.
+Menu:
+Hunters
+ ├ Candidates
+ ├ Approved
+ ├ Active
+ └ Blacklisted
+Hunter Profile
+Data hunter:
+Name
+Skills
+GitHub
+Portfolio
+Rating
+Projects worked
+Tasks completed
+GitHub profile penting untuk evaluasi skill.
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+33
+
+=== Page 34 ===
+Hunter Performance
+ARCADE harus menghitung:
+tasks completed
+average deadline compliance
+bug rate
+PR rejection rate
+Ini membuat hunter ranking system.
+7. Repository Module
+Modul ini hanya sebagai monitoring repository.
+Bukan menggantikan GitHub.
+Integrasi dengan:
+GitHub
+Menampilkan:
+repositories
+branches
+pull requests
+recent commits
+Ini berguna untuk project monitoring tanpa membuka GitHub.
+8. Knowledge Module
+Knowledge base internal perusahaan.
+Menu:
+Knowledge
+ ├ Engineering
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+34
+
+=== Page 35 ===
+ ├ Deployment
+ ├ Security
+ ├ Architecture
+ └ Troubleshooting
+Contoh isi:
+Laravel deployment guide
+Next.js architecture
+API design standard
+Git workflow
+Ini akan menjadi otak perusahaan.
+9. Documents Module
+Dokumen perusahaan disimpan di sini.
+Kategori:
+Contracts
+Proposals
+Project Docs
+Company Docs
+Contoh:
+Alpha contract.pdf
+Project scope.docx
+Architecture diagram.png
+10. Analytics Module
+Menampilkan statistik perusahaan.
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+35
+
+=== Page 36 ===
+Contoh:
+Project Analytics
+Active projects
+Completion rate
+Average delivery time
+Developer Analytics
+Commits per developer
+Tasks completed
+PR approval rate
+Hunter Analytics
+Top hunters
+Task completion rate
+Bug ratio
+11. Administration Module
+Hanya untuk admin.
+Menu:
+Users
+Roles
+Permissions
+System Settings
+Integrations
+Integrasi termasuk:
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+36
+
+=== Page 37 ===
+GitHub
+Email
+Storage
+Webhook
+12. Public Website
+Selain internal system, ARCADE juga punya public side.
+Halaman publik:
+Home
+About
+Services
+Projects
+Careers
+Hunter Program
+Contact
+Hunter recruitment akan datang dari sini.
+Struktur Final Sistem ARCADE
+Jika digabungkan:
+Public Website
+    |
+ARCADE System
+    |
+    ├ Dashboard
+    ├ Projects
+    ├ Tasks
+    ├ Clients
+    ├ Hunters
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+37
+
+=== Page 38 ===
+    ├ Repositories
+    ├ Knowledge
+    ├ Documents
+    ├ Analytics
+    └ Administration
+Ini sudah cukup kuat untuk software house skala besar.
+! Bagian berikutnya, Data Architecture
+Kita akan mendesain:
+database entities
+relationships
+access permissions
+security boundaries
+Terutama untuk masalah yang kamu sebut tadi:
+hunter tidak boleh melihat data client yang sensitif
+Di bagian itu kita akan membuat security architecture ARCADE yang sangat
+penting untuk model outsourcing seperti perusahaanmu.
+Dan ini biasanya bagian yang sering salah kalau tidak dipikirkan dari awal.
+Sekarang kita masuk ke bagian yang paling krusial dalam sistem seperti
+ARCADE:
+Data Architecture & Security Boundaries
+Karena model bisnismu unik:
+ada core team
+ada hunter (outsourcing)
+ada data client sensitif
+Kalau arsitektur data salah dari awal, nanti akan sangat sulit diperbaiki.
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+38
+
+=== Page 39 ===
+Kita akan bahas:
+Core Database Entities
+Relationship antar entity
+Access Control Model
+Security Boundary (khusus hunter)
+Multi-Project Access
+Git Integration Mapping
+1. Core Entities (Tabel Utama Sistem)
+Ini adalah entitas inti database ARCADE.
+users
+roles
+permissions
+clients
+projects
+project_members
+milestones
+tasks
+task_activity
+repositories
+commits
+pull_requests
+hunters
+hunter_skills
+hunter_reviews
+documents
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+39
+
+=== Page 40 ===
+knowledge_articles
+analytics_logs
+Tidak perlu terlalu banyak tabel di awal.
+Yang penting struktur relasinya benar.
+2. User System
+Semua akun masuk ke tabel users.
+users
+-----
+id
+name
+email
+password
+role_id
+status
+created_at
+Status user:
+active
+inactive
+suspended
+Roles
+Roles menentukan hak akses global.
+roles
+-----
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+40
+
+=== Page 41 ===
+id
+name
+Contoh role:
+super_admin
+core_team
+project_manager
+developer
+hunter
+viewer
+Permissions
+Jika ingin granular.
+permissions
+-----------
+id
+name
+Contoh:
+create_project
+assign_task
+view_client_data
+manage_hunters
+manage_users
+Relasi:
+roles
+   ↓
+role_permissions
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+41
+
+=== Page 42 ===
+   ↓
+permissions
+3. Client System
+Client adalah pusat relasi project.
+clients
+-------
+id
+company_name
+contact_person
+email
+phone
+notes
+status
+created_at
+Status client:
+active
+inactive
+prospect
+4. Project System
+Project adalah inti ARCADE.
+projects
+--------
+id
+client_id
+name
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+42
+
+=== Page 43 ===
+description
+status
+start_date
+deadline
+created_by
+Status:
+draft
+active
+on_hold
+maintenance
+completed
+archived
+Relasi:
+client
+   ↓
+projects
+5. Project Members
+Project tidak selalu dikerjakan orang yang sama.
+Gunakan tabel pivot:
+project_members
+---------------
+id
+project_id
+user_id
+role
+Role dalam project:
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+43
+
+=== Page 44 ===
+project_manager
+developer
+reviewer
+hunter
+Contoh:
+Project Alpha
+Rifqi → project_manager
+Andi → developer
+Rudi → developer
+Hunter A → hunter
+Ini memungkinkan tim fleksibel.
+6. Milestone System
+Milestone adalah fase besar project.
+milestones
+----------
+id
+project_id
+title
+description
+deadline
+status
+Status:
+planned
+active
+completed
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+44
+
+=== Page 45 ===
+Relasi:
+project
+   ↓
+milestones
+7. Task System
+Task adalah unit kerja utama.
+tasks
+-----
+id
+project_id
+milestone_id
+title
+description
+assignee_id
+status
+priority
+deadline
+created_by
+Status task:
+backlog
+ready
+in_progress
+review
+testing
+done
+blocked
+Priority:
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+45
+
+=== Page 46 ===
+low
+medium
+high
+urgent
+8. Task Activity
+Task harus memiliki activity log.
+task_activity
+-------------
+id
+task_id
+user_id
+activity_type
+description
+created_at
+Contoh activity:
+task_created
+assigned
+status_changed
+comment_added
+pr_linked
+Ini membuat audit trail jelas.
+9. Repository Integration
+Repository disimpan di tabel.
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+46
+
+=== Page 47 ===
+repositories
+------------
+id
+project_id
+provider
+repo_name
+repo_url
+default_branch
+Provider bisa:
+github
+gitlab
+Commit Tracking
+Tidak wajib, tapi bagus untuk analytics.
+commits
+-------
+id
+repository_id
+commit_hash
+author
+message
+date
+Pull Request
+pull_requests
+-------------
+id
+repository_id
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+47
+
+=== Page 48 ===
+pr_number
+title
+author
+status
+created_at
+merged_at
+Status:
+open
+approved
+merged
+closed
+Event ini biasanya dikirim dari webhook:
+GitHub
+10. Hunter System
+Hunter sebenarnya user, tapi punya tabel tambahan.
+hunters
+-------
+id
+user_id
+github_profile
+portfolio_url
+rating
+status
+Status:
+candidate
+approved
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+48
+
+=== Page 49 ===
+active
+blacklisted
+Hunter Skills
+hunter_skills
+-------------
+id
+hunter_id
+skill_name
+level
+Contoh:
+Laravel
+Next.js
+React
+DevOps
+Hunter Reviews
+Review setelah project selesai.
+hunter_reviews
+--------------
+id
+hunter_id
+project_id
+reviewer_id
+rating
+notes
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+49
+
+=== Page 50 ===
+11. Document System
+Dokumen project.
+documents
+---------
+id
+project_id
+title
+file_path
+uploaded_by
+visibility
+Visibility penting:
+internal
+client
+restricted
+12. Knowledge Base
+Artikel internal perusahaan.
+knowledge_articles
+------------------
+id
+title
+content
+category
+created_by
+Category:
+engineering
+deployment
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+50
+
+=== Page 51 ===
+architecture
+security
+13. Security Boundary (Sangat Penting)
+Sekarang bagian paling penting untuk model hunter.
+Hunter tidak boleh melihat semua data.
+Contoh pembatasan:
+Hunter hanya bisa melihat
+tasks assigned to them
+repository access
+task description
+Hunter tidak boleh melihat
+client contract
+client contact info
+internal notes
+other projects
+financial data
+Cara Implementasi Security
+Gunakan layer akses berbasis project.
+Rule:
+User hanya bisa melihat data project
+jika dia terdaftar di project_members
+Query contoh:
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+51
+
+=== Page 52 ===
+SELECT * FROM projects
+WHERE id IN (
+  SELECT project_id
+  FROM project_members
+  WHERE user_id = CURRENT_USER
+)
+Ini membuat isolasi project otomatis.
+14. Multi Project Access
+Developer core bisa berada di banyak project.
+Andi
+ ├ Project Alpha
+ ├ Project Beta
+ └ Project Gamma
+Hunter biasanya:
+Hunter A
+ └ Project Alpha
+15. Git Integration Mapping
+Ini bagian yang membuat ARCADE sinkron dengan GitHub tanpa mengganggu
+developer.
+Mapping sederhana:
+Task ID → Branch Name
+Contoh:
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+52
+
+=== Page 53 ===
+Task #142
+branch: feature/142-login-api
+Commit:
+feat: login endpoint (#142)
+Webhook dari GitHub akan memberi tahu ARCADE bahwa:
+commit terkait task #142
+! User Experience Flow
+yaitu:
+Login → Dashboard → Project → Task → Development
+Termasuk:
+bagaimana developer membuka task
+bagaimana PM membuat project
+bagaimana hunter menerima pekerjaan
+Jika UX flow ini benar, tin akan benar-benar memakai ARCADE setiap hari, bukan
+hanya saat awal saja.
+Dan biasanya di tahap ini kita juga mulai melihat:
+berapa lama waktu realistis untuk membangun ARCADE dari nol. 🚀
+Baik. Kita fokus User Experience Flow saja sampai tuntas. Tidak akan melebar.
+Tujuannya: memastikan ARCADE dipakai setiap hari oleh tim, bukan hanya jadi
+sistem yang bagus di konsep.
+Saya akan desain alur penggunaan nyata berdasarkan 4 tipe user:
+Core Developer
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+53
+
+=== Page 54 ===
+Project Manager
+Hunter
+Admin
+Itu saja. Tidak lebih.
+1. Login Flow
+Semua user masuk melalui halaman login.
+Halaman:
+/login
+Field:
+email
+password
+Opsional:
+remember me
+Setelah login sistem akan menentukan landing dashboard berdasarkan role.
+Contoh:
+project_manager → project dashboard
+developer → my tasks
+hunter → assigned tasks
+admin → company dashboard
+Tujuannya supaya user langsung melihat hal yang relevan.
+2. Dashboard Experience
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+54
+
+=== Page 55 ===
+Dashboard harus menjawab satu pertanyaan:
+"Apa yang harus saya kerjakan hari ini?"
+Dashboard tidak boleh terlalu ramai.
+Developer Dashboard
+Yang dilihat developer hanya ini:
+My Tasks
+Tasks Due Today
+Recent Commits
+Pull Requests Waiting Review
+Contoh:
+My Tasks
+#142 Create Login API
+Deadline: Today
+Project: Alpha
+#148 Fix dashboard bug
+Deadline: Tomorrow
+Project: Beta
+Developer tidak perlu melihat:
+client list
+hunter stats
+financial
+Karena tidak relevan.
+Project Manager Dashboard
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+55
+
+=== Page 56 ===
+PM melihat gambaran project.
+Widget:
+Active Projects
+Tasks Due Today
+Blocked Tasks
+Recent Activity
+Hunter Activity
+Contoh:
+Project Alpha
+Progress: 68%
+Tasks Due Today: 3
+Hunters Active: 1
+PM bisa langsung klik project untuk melihat detail.
+Hunter Dashboard
+Hunter dashboard harus sangat minimal.
+Tujuan: fokus kerja saja.
+Isi:
+Assigned Tasks
+Task Deadlines
+Repository Access
+Contoh:
+Task #182
+Create Navbar Component
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+56
+
+=== Page 57 ===
+Project: Alpha Dashboard
+Deadline: 2 days
+Hunter tidak melihat:
+client
+team
+internal docs
+Admin Dashboard
+Admin melihat statistik perusahaan.
+Contoh:
+Active Projects
+Hunters Active
+Commits Today
+Tasks Completed
+Ini lebih ke monitoring perusahaan.
+3. Project Creation Flow
+Flow ini hanya dilakukan oleh:
+Admin
+Project Manager
+Langkahnya harus sederhana.
+Step 1 — Create Project
+Form:
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+57
+
+=== Page 58 ===
+Project Name
+Client
+Description
+Start Date
+Deadline
+Setelah disimpan:
+Project Status → Draft
+Step 2 — Assign Team
+Tambahkan anggota tim.
+Project Manager
+Developers
+Hunters (optional)
+Contoh:
+Rifqi → PM
+Andi → Developer
+Rudi → Developer
+Step 3 — Create Repository Link
+Hubungkan repository.
+Contoh:
+Repository URL
+Provider (GitHub)
+Default Branch
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+58
+
+=== Page 59 ===
+Integrasi dengan:
+GitHub
+Step 4 — Create Milestones
+PM membuat milestone.
+Contoh:
+M1 - Landing Page
+M2 - Authentication
+M3 - Dashboard
+Step 5 — Add Tasks
+Setiap milestone berisi task.
+Contoh:
+Create login API
+Create login UI
+Add authentication middleware
+Setelah task ada:
+Project Status → Active
+Project siap dikerjakan.
+4. Task Workflow Experience
+Ini yang paling sering digunakan developer.
+Flow harus sangat cepat.
+Task Board
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+59
+
+=== Page 60 ===
+PM melihat task dalam bentuk kanban.
+Backlog
+Ready
+In Progress
+Review
+Testing
+Done
+Developer cukup drag atau update status.
+Task Detail
+Saat membuka task, developer melihat:
+Title
+Description
+Deadline
+Repository
+PR link
+Activity
+Developer juga bisa menambahkan:
+comment
+commit link
+PR link
+5. Development Flow (Developer
+Experience)
+Developer biasanya bekerja seperti ini:
+buka task
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+60
+
+=== Page 61 ===
+buat branch
+coding
+push
+PR
+ARCADE tidak boleh mengganggu alur ini.
+Developer Workflow
+Developer membuka task:
+Task #142
+Create Login API
+Developer membuat branch:
+feature/142-login-api
+Commit:
+feat: login endpoint (#142)
+Push ke GitHub.
+ARCADE akan menerima webhook dari:
+GitHub
+Activity otomatis muncul di task.
+Contoh:
+Commit pushed
+PR opened
+PR merged
+Developer tidak perlu update manual.
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+61
+
+=== Page 62 ===
+6. Hunter Work Flow
+Hunter harus memiliki flow paling sederhana.
+Step 1 — Hunter Login
+Hunter login.
+Langsung melihat:
+Assigned Tasks
+Step 2 — Accept Task
+Hunter membuka task.
+Klik:
+Start Task
+Status berubah:
+Ready → In Progress
+Step 3 — Work
+Hunter bekerja di repository.
+Push commit.
+Step 4 — Submit Work
+Hunter membuka pull request.
+PR otomatis terhubung dengan task.
+Step 5 — Review
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+62
+
+=== Page 63 ===
+Core developer melakukan review.
+Jika perlu revisi:
+Changes requested
+Hunter memperbaiki.
+Step 6 — Task Done
+Jika merge selesai:
+Task → Testing
+Setelah testing:
+Done
+7. Client Interaction Flow
+Client tidak selalu login ke sistem.
+Biasanya hanya untuk:
+deliverables
+progress report
+Opsional dibuat client portal.
+Client bisa melihat:
+Project progress
+Milestones
+Deliverables
+Tidak melihat:
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+63
+
+=== Page 64 ===
+task detail
+internal notes
+hunters
+8. Knowledge Usage Flow
+Knowledge base digunakan developer saat bekerja.
+Contoh:
+Developer mengalami masalah deployment.
+Dia membuka:
+Knowledge → Deployment → Laravel
+Artikel:
+How to deploy Laravel to VPS
+Knowledge akan berkembang seiring waktu.
+9. Document Usage Flow
+PM atau developer upload dokumen.
+Contoh:
+contract
+architecture diagram
+api docs
+Setiap dokumen memiliki visibility:
+internal
+client
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+64
+
+=== Page 65 ===
+restricted
+Kesimpulan UX Flow
+Dengan flow ini, penggunaan ARCADE sehari-hari menjadi:
+Developer
+Login
+→ My Tasks
+→ Open Task
+→ Code
+→ Push
+→ PR
+Project Manager
+Login
+→ Dashboard
+→ Open Project
+→ Manage Tasks
+→ Monitor Progress
+Hunter
+Login
+→ Assigned Tasks
+→ Work
+→ PR
+Admin
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+65
+
+=== Page 66 ===
+Login
+→ Company Dashboard
+→ Manage Projects / Users
+! Optional but important
+1. Product Scope (Apa yang TIDAK kita
+bangun dulu)
+Ini sangat penting supaya tim tidak langsung berpikir terlalu besar.
+Tambahkan bagian ini di dokumen:
+ARCADE V1 Scope
+Fitur yang wajib ada di versi pertama:
+Authentication
+Dashboard
+Projects
+Tasks
+GitHub Integration
+Hunters Management
+Clients
+Documents
+Knowledge Base
+Fitur yang belum masuk V1
+Ini penting supaya tidak overbuild.
+Client Portal
+Hunter Marketplace
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+66
+
+=== Page 67 ===
+Automated Hunter Scoring
+Billing / Invoice
+DevOps automation
+Advanced analytics
+Kalau ini tidak ditulis, biasanya developer akan mulai bertanya:
+"sekalian bikin invoice system?"
+"sekalian bikin CI/CD manager?"
+Dan project bisa melebar.
+2. Product Principles (Cara kita
+membangun ARCADE)
+Ini membuat tim paham filosofi sistem.
+Tambahkan bagian ini:
+ARCADE Design Principles
+1. Developer-first
+System tidak boleh mengganggu workflow developer.
+2. Git is the source of truth
+Source code activity tetap di GitHub.
+3. Simple over complex
+Setiap fitur harus sesederhana mungkin.
+4. Project-based access
+Semua akses berbasis project membership.
+5. Hunter isolation
+Hunter hanya bisa melihat task mereka.
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+67
+
+=== Page 68 ===
+Ini membantu menjaga arah produk.
+3. MVP Development Priority
+Tim developer pasti akan bertanya:
+"Mulai dari mana?"
+Jadi kamu perlu roadmap awal.
+Development Order (Recommended)
+Phase 1
+Authentication
+User roles
+Project system
+Phase 2
+Task system
+Project members
+Milestones
+Phase 3
+GitHub integration
+Task activity
+Repository linking
+Phase 4
+Hunter system
+Client system
+Phase 5
+Knowledge & Documents
+Dashboard analytics
+Dengan urutan ini ARCADE bisa dipakai dalam 68 minggu development.
+Draft ARCADE (Arcipta Resource, Collaboration And Development Environment)
+68

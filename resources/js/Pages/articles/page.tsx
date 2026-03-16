@@ -4,7 +4,7 @@ import { articles } from "@/data/articles";
 
 export default function ArticlesPage() {
   return (
-    <main className="min-h-screen bg-white dark:bg-black text-black dark:text-white">
+    <main className="min-h-screen bg-white text-black">
       <div className="pt-40 pb-20 px-6 max-w-[1440px] mx-auto">
         <div className="mb-32">
           <h1 className="text-6xl md:text-9xl font-creato font-black mb-10 tracking-tighter mix-blend-difference">
@@ -16,7 +16,7 @@ export default function ArticlesPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-12 border-t border-black/10 dark:border-white/10 pt-20">
+        <div className="grid grid-cols-1 gap-12 border-t border-black/10 pt-20">
           {articles.map((article, i) => (
             <Link
               href={`/articles/${article.slug}`}
@@ -32,11 +32,11 @@ export default function ArticlesPage() {
                     {article.date}
                   </span>
                 </div>
-                <div className="w-full md:w-3/4 border-b border-black/10 dark:border-white/10 pb-12 group-last:border-none">
+                <div className="w-full md:w-3/4 border-b border-black/10 pb-12 group-last:border-none">
                   <h2 className="text-3xl md:text-5xl font-creato font-bold mb-4 group-hover:underline decoration-orange-500 underline-offset-8">
                     {article.title}
                   </h2>
-                  <p className="font-azeret text-base md:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl">
+                  <p className="font-azeret text-base md:text-lg text-neutral-600 leading-relaxed max-w-2xl">
                     {article.excerpt}
                   </p>
                 </div>

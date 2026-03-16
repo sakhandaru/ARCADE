@@ -2,6 +2,10 @@ import React, { useState } from 'react';
 import { Link, usePage } from '@inertiajs/react';
 import { 
     LayoutDashboard, 
+    Layers,
+    GitBranch,
+    FileText,
+    BookOpenText,
     Users, 
     Receipt, 
     CreditCard, 
@@ -25,15 +29,20 @@ export default function DashboardLayout({ children }) {
         { name: 'Dashboard', href: '/admin', icon: LayoutDashboard },
         { name: 'Clients', href: '/admin/clients', icon: Building2 },
         { name: 'Projects', href: '/admin/projects', icon: Briefcase },
+        { name: 'Tasks', href: '/admin/tasks', icon: Layers },
+        { name: 'Repositories', href: '/admin/repositories', icon: GitBranch },
+        { name: 'Documents', href: '/admin/documents', icon: FileText },
+        { name: 'Knowledge', href: '/admin/knowledge', icon: BookOpenText },
         { name: 'Hunters (CRM)', href: '/admin/hunters', icon: Users },
         { name: 'Invoices', href: '/admin/invoices', icon: Receipt },
         { name: 'Payroll', href: '/admin/payroll', icon: CreditCard },
         { name: 'SOPs', href: '/admin/sops', icon: BookOpen },
+        { name: 'Administration', href: '/admin/users', icon: Settings },
     ];
 
     return (
         <GSAPRegistry>
-            <div className="min-h-screen bg-[#050505] text-white selection:bg-[#FF6B00] selection:text-white">
+            <div className="min-h-screen bg-[#050505] text-white selection:bg-[#FF6B00] selection:text-white dashboard-surface">
                 {/* Desktop Sidebar */}
                 <aside className="fixed top-0 left-0 h-screen w-64 bg-neutral-900/50 border-r border-white/5 backdrop-blur-xl z-40 hidden lg:flex flex-col">
                     <div className="p-8">

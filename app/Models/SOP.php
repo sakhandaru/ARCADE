@@ -14,6 +14,8 @@ class SOP extends Model
     /** @use HasFactory<SOPFactory> */
     use HasFactory, HasUuids, SoftDeletes;
 
+    protected $table = 's_o_p_s';
+
     protected $fillable = [
         'title',
         'slug',

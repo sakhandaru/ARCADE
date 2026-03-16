@@ -22,10 +22,10 @@ export default async function PortfolioDetailPage({
   }
 
   return (
-    <main className="min-h-screen bg-neutral-50 dark:bg-black text-black dark:text-white">
+    <main className="min-h-screen bg-neutral-50 text-black">
       <article className="pt-40 pb-20 px-6 max-w-[1440px] mx-auto">
  
-        <div className="mb-20 border-b border-black/10 dark:border-white/10 pb-10">
+        <div className="mb-20 border-b border-black/10 pb-10">
           <div className="flex justify-between items-end mb-6">
             <span className="font-azeret text-sm uppercase tracking-widest text-neutral-500">
               {project.client} — {project.year}
@@ -48,8 +48,8 @@ export default async function PortfolioDetailPage({
                 </h3>
                 <p className="font-creato text-lg">{project.overview.role}</p>
               </div>
-              <div className="w-full h-px bg-black/10 dark:bg-white/10"></div>
-              <p className="font-azeret text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+              <div className="w-full h-px bg-black/10"></div>
+              <p className="font-azeret text-sm leading-relaxed text-neutral-600">
                 Study case ini fokus pada strategi bisnis dan penyelesaian
                 masalah, bukan sekadar showcase visual.
               </p>
@@ -59,12 +59,12 @@ export default async function PortfolioDetailPage({
           <div className="md:col-span-8 md:col-start-5 flex flex-col gap-20">
             <section>
               <h2 className="text-3xl font-creato mb-6">Context</h2>
-              <p className="font-azeret text-lg leading-relaxed text-neutral-700 dark:text-neutral-300">
+              <p className="font-azeret text-lg leading-relaxed text-neutral-700">
                 {project.content.context}
               </p>
             </section>
 
-            <div className="w-full aspect-video bg-neutral-200 dark:bg-neutral-800 rounded-lg flex items-center justify-center">
+            <div className="w-full aspect-video bg-neutral-200 rounded-lg flex items-center justify-center">
               <p className="font-azeret uppercase text-neutral-500">
                 Visual Placeholder: Context
               </p>
@@ -72,33 +72,33 @@ export default async function PortfolioDetailPage({
 
             <section>
               <h2 className="text-3xl font-creato mb-6">The Challenge</h2>
-              <p className="font-azeret text-lg leading-relaxed text-neutral-700 dark:text-neutral-300">
+              <p className="font-azeret text-lg leading-relaxed text-neutral-700">
                 {project.content.challenge}
               </p>
             </section>
 
             <section>
               <h2 className="text-3xl font-creato mb-6">Our Approach</h2>
-              <p className="font-azeret text-lg leading-relaxed text-neutral-700 dark:text-neutral-300">
+              <p className="font-azeret text-lg leading-relaxed text-neutral-700">
                 {project.content.approach}
               </p>
             </section>
 
             <div className="grid grid-cols-2 gap-4">
-              <div className="aspect-square bg-neutral-200 dark:bg-neutral-800 rounded-lg flex items-center justify-center">
+              <div className="aspect-square bg-neutral-200 rounded-lg flex items-center justify-center">
                 <p className="font-azeret uppercase text-xs text-neutral-500">
                   Process A
                 </p>
               </div>
-              <div className="aspect-square bg-neutral-200 dark:bg-neutral-800 rounded-lg flex items-center justify-center">
+              <div className="aspect-square bg-neutral-200 rounded-lg flex items-center justify-center">
                 <p className="font-azeret uppercase text-xs text-neutral-500">
                   Process B
                 </p>
               </div>
             </div>
 
-            <section className="p-10 bg-orange-500/10 dark:bg-orange-500/20 rounded-2xl border border-orange-500/20">
-              <h2 className="text-3xl font-creato mb-6 text-orange-600 dark:text-orange-400">
+            <section className="p-10 bg-orange-500/10 rounded-2xl border border-orange-500/20">
+              <h2 className="text-3xl font-creato mb-6 text-orange-600">
                 Business Impact
               </h2>
               <p className="font-azeret text-xl leading-relaxed">

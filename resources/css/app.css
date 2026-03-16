@@ -1,58 +1,56 @@
-@import "tailwindcss";
-
-@custom-variant dark (&:where(.dark, .dark *));
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 @font-face {
-    font-family: 'CreatoDisplay';
-    src: url('/font/Creato Display Font/CreatoDisplay-Thin.otf') format('opentype');
+    font-family: "CreatoDisplay";
+    src: url("/font/Creato Display Font/CreatoDisplay-Thin.otf") format("opentype");
     font-weight: 100;
     font-style: normal;
 }
 @font-face {
-    font-family: 'CreatoDisplay';
-    src: url('/font/Creato Display Font/CreatoDisplay-Regular.otf') format('opentype');
+    font-family: "CreatoDisplay";
+    src: url("/font/Creato Display Font/CreatoDisplay-Regular.otf") format("opentype");
     font-weight: 400;
     font-style: normal;
 }
 @font-face {
-    font-family: 'CreatoDisplay';
-    src: url('/font/Creato Display Font/CreatoDisplay-Medium.otf') format('opentype');
+    font-family: "CreatoDisplay";
+    src: url("/font/Creato Display Font/CreatoDisplay-Medium.otf") format("opentype");
     font-weight: 500;
     font-style: normal;
 }
 @font-face {
-    font-family: 'CreatoDisplay';
-    src: url('/font/Creato Display Font/CreatoDisplay-Bold.otf') format('opentype');
+    font-family: "CreatoDisplay";
+    src: url("/font/Creato Display Font/CreatoDisplay-Bold.otf") format("opentype");
     font-weight: 700;
     font-style: normal;
 }
 @font-face {
-    font-family: 'CreatoDisplay';
-    src: url('/font/Creato Display Font/CreatoDisplay-Black.otf') format('opentype');
+    font-family: "CreatoDisplay";
+    src: url("/font/Creato Display Font/CreatoDisplay-Black.otf") format("opentype");
     font-weight: 900;
     font-style: normal;
 }
 
-@theme {
-    --font-creato: 'CreatoDisplay', sans-serif;
-    --font-azeret: 'Azeret Mono', monospace;
-
-    /* Arcipta Palette (Locked OKLCH) */
-    --color-background: oklch(0.145 0 0);
-    --color-foreground: oklch(0.985 0 0);
-    --color-card: oklch(0.205 0 0);
-    --color-card-foreground: oklch(0.985 0 0);
-    --color-primary: oklch(0.922 0 0);
-    --color-primary-foreground: oklch(0.205 0 0);
-    --color-secondary: oklch(0.269 0 0);
-    --color-secondary-foreground: oklch(0.985 0 0);
-    --color-muted: oklch(0.269 0 0);
-    --color-muted-foreground: oklch(0.708 0 0);
-    --color-border: oklch(1 0 0 / 10%);
-    --radius-lg: 0.625rem;
-}
-
 :root {
+    --font-creato: "CreatoDisplay", sans-serif;
+    --font-azeret: "Azeret Mono", monospace;
+
+    /* Arcipta Palette */
+    --color-background: #0b0b0b;
+    --color-foreground: #f7f7f7;
+    --color-card: #171717;
+    --color-card-foreground: #f7f7f7;
+    --color-primary: #f7f7f7;
+    --color-primary-foreground: #171717;
+    --color-secondary: #252525;
+    --color-secondary-foreground: #f7f7f7;
+    --color-muted: #252525;
+    --color-muted-foreground: #b5b5b5;
+    --color-border: rgba(255, 255, 255, 0.1);
+    --radius-lg: 0.625rem;
+
     color-scheme: dark;
     --background: var(--color-background);
     --foreground: var(--color-foreground);
@@ -67,13 +65,18 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
     font-family: var(--font-creato);
 }
 
 @layer base {
     * {
-        @apply border-border;
+        border-color: var(--border);
     }
 }
 
@@ -92,4 +95,27 @@ h1, h2, h3, h4, h5, h6 {
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
     background: rgba(255, 107, 0, 0.2);
+}
+
+/* Force dark form surfaces inside dashboard */
+.dashboard-surface input,
+.dashboard-surface select,
+.dashboard-surface textarea {
+    background: #0b0b0b !important;
+    background-color: #0b0b0b !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.dashboard-surface input::placeholder,
+.dashboard-surface textarea::placeholder {
+    color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.dashboard-surface input:-webkit-autofill,
+.dashboard-surface textarea:-webkit-autofill,
+.dashboard-surface select:-webkit-autofill {
+    -webkit-text-fill-color: #ffffff !important;
+    box-shadow: 0 0 0px 1000px #0b0b0b inset !important;
+    transition: background-color 9999s ease-in-out 0s;
 }

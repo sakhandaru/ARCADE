@@ -12,6 +12,8 @@ class InvoiceSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        \App\Models\Invoice::factory()
+            ->count(20)
+            ->create();
     }
 }

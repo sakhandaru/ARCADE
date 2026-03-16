@@ -4,17 +4,17 @@ import { portfolioItems } from "@/data/portfolio";
 
 export default function PortfolioPage() {
   return (
-    <main className="min-h-screen bg-white dark:bg-black text-black dark:text-white">
+    <main className="min-h-screen bg-white text-black">
       <div className="pt-32 pb-20 px-6 max-w-[1440px] mx-auto">
         <h1 className="text-6xl md:text-9xl font-creato font-black mb-20 tracking-tighter">
           Selected <br /> Works
         </h1>
 
-        <div className="flex flex-col border-t border-black/10 dark:border-white/10">
+        <div className="flex flex-col border-t border-black/10">
           {portfolioItems.map((item, index) => (
             <div
               key={item.slug}
-              className="group border-b border-black/10 dark:border-white/10 py-10 md:py-16 transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-900"
+              className="group border-b border-black/10 py-10 md:py-16 transition-colors hover:bg-neutral-50"
             >
               <Link href={`/portfolio/${item.slug}`} className="block">
                 <div className="flex flex-col md:flex-row justify-between md:items-baseline gap-6 mb-6">

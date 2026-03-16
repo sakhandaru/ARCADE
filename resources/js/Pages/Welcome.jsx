@@ -1,4 +1,4 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 import { Head } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
 import Hero from '@/Components/Hero';
@@ -17,10 +17,8 @@ export default function Welcome() {
   return (
     <MainLayout>
       <Head title="Arcipta Company OS" />
-      
       <main className="relative min-h-screen w-full flex flex-col overflow-x-hidden pt-20">
         <GradualBlur preset="header" />
-        
         <Hero />
         <Problem />
         <Positioning />
@@ -31,7 +29,6 @@ export default function Welcome() {
         <Testimonials />
         <FAQ />
         <CTA />
-        
         <GradualBlur preset="footer" />
       </main>
     </MainLayout>

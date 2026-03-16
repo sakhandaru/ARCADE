@@ -94,7 +94,7 @@ export default function Sidebar() {
 
     return (
         <>
-            <div className="fixed top-0 left-0 w-full z-70 p-6 flex justify-between items-start mix-blend-difference text-white pointer-events-none">
+            <div className="fixed top-0 left-0 w-full z-[80] p-6 flex justify-between items-start mix-blend-difference text-white pointer-events-none">
                 <Link
                     href="/"
                     className="text-xl font-bold uppercase tracking-wider font-creato pointer-events-auto"
@@ -134,7 +134,7 @@ export default function Sidebar() {
             <div
                 ref={backdropRef}
                 onClick={() => setIsOpen(false)}
-                className="fixed inset-0 bg-black/60 z-60 opacity-0 pointer-events-none transition-opacity cursor-pointer flex items-center justify-center md:justify-start md:pl-20"
+                className="fixed inset-0 bg-black/60 z-[70] opacity-0 pointer-events-none transition-opacity cursor-pointer flex items-center justify-center md:justify-start md:pl-20"
             >
                 <span className="hidden md:block font-azeret text-xs text-white/50 uppercase tracking-widest pointer-events-none">
                     Kode Promo: JNR5173
@@ -143,7 +143,7 @@ export default function Sidebar() {
                 <div
                     ref={sidebarRef}
                     onClick={(e) => e.stopPropagation()}
-                    className="fixed top-0 right-0 h-screen w-full md:w-[360px] bg-neutral-900 border-l border-white/10 flex flex-col justify-between p-12 shadow-2xl translate-x-full cursor-default overflow-y-auto"
+                    className="fixed top-0 right-0 h-screen w-full md:w-[360px] bg-neutral-900 border-l border-white/10 flex flex-col justify-between p-12 shadow-2xl translate-x-full cursor-default overflow-y-auto z-[80]"
                 >
                     <div className="flex flex-col gap-12 mt-20 md:mt-0">
                         <nav ref={linksRef} className="flex flex-col gap-6">

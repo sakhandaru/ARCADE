@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
+import ProjectTabs from '@/Components/ProjectTabs';
 import { 
     LayoutDashboard, 
     Layers, 
@@ -17,8 +18,13 @@ import {
     MessageSquare,
     Activity,
     ExternalLink,
-    Calendar
+    Calendar,
+    Pencil,
+    Trash2
 } from 'lucide-react';
+import Slideover from '@/Components/Slideover';
+import TaskForm from './Partials/TaskForm';
+import MilestoneForm from './Partials/MilestoneForm';
 import {
     DndContext, 
     closestCorners,
@@ -44,10 +50,12 @@ const COLUMNS = [
     { id: 'ready', title: 'Ready', icon: LayoutDashboard, color: 'text-blue-400' },
     { id: 'in_progress', title: 'In Progress', icon: Clock, color: 'text-[#FF6B00]' },
     { id: 'review', title: 'Review', icon: AlertCircle, color: 'text-purple-400' },
-    { id: 'done', title: 'Completed', icon: CheckCircle2, color: 'text-[#25D366]' }
+    { id: 'testing', title: 'Testing', icon: Target, color: 'text-amber-400' },
+    { id: 'done', title: 'Completed', icon: CheckCircle2, color: 'text-[#25D366]' },
+    { id: 'blocked', title: 'Blocked', icon: AlertCircle, color: 'text-red-400' },
 ];
 
-function SortableTaskCard({ task }) {
+function SortableTaskCard({ task, isHighlighted, isDimmed }) {
     const {
         attributes,
         listeners,
@@ -61,7 +69,7 @@ function SortableTaskCard({ task }) {
         transform: CSS.Translate.toString(transform),
         transition,
         opacity: isDragging ? 0.3 : 1,
-        zIndex: isDragging ? 50 : 'auto',
+        zIndex: isDragging ? 50 : (isHighlighted ? 10 : 'auto'),
     };
 
     return (
@@ -71,7 +79,13 @@ function SortableTaskCard({ task }) {
             {...attributes}
             {...listeners}
             onClick={() => window.setSelectedTask(task)}
-            className="group bg-[#0D0D0D] border border-white/5 p-5 rounded-2xl hover:border-[#FF6B00]/30 transition-all duration-300 relative overflow-hidden cursor-grab active:cursor-grabbing touch-none"
+            className={`group bg-[#0D0D0D] border p-5 rounded-2xl transition-all duration-300 relative overflow-hidden cursor-grab active:cursor-grabbing touch-none ${
+                isHighlighted 
+                    ? 'border-[#FF6B00] shadow-[0_0_20px_rgba(255,107,0,0.2)] scale-[1.02] bg-white/3' 
+                    : isDimmed 
+                        ? 'border-white/5 opacity-20 grayscale-[0.8]' 
+                        : 'border-white/5 hover:border-[#FF6B00]/30'
+            }`}
         >
             <div className={`absolute top-0 left-0 w-1 h-full ${
                 task.priority === 'urgent' ? 'bg-red-500' :
@@ -91,7 +105,7 @@ function SortableTaskCard({ task }) {
                     </span>
                 </div>
 
-                <h4 className="text-sm font-bold leading-snug group-hover:text-[#FF6B00] transition-colors line-clamp-2">{task.title}</h4>
+                <h4 className={`text-sm font-bold leading-snug transition-colors line-clamp-2 ${isHighlighted ? 'text-[#FF6B00]' : 'group-hover:text-[#FF6B00]'}`}>{task.title}</h4>
                 
                 <div className="flex items-center justify-between pt-2 border-t border-white/5">
                     <div className="flex items-center gap-2">
@@ -145,47 +159,46 @@ function KanbanColumn({ id, title, icon: Icon, color, tasks, children }) {
 
 export default function Kanban({ project, milestones, tasks: initialTasks, allProjects }) {
     const [tasks, setTasks] = useState(initialTasks);
+    const [selectedMilestoneId, setSelectedMilestoneId] = useState(null);
     const [activeTask, setActiveTask] = useState(null);
-    const [isModalOpen, setIsModalOpen] = useState(false);
-    const [isMilestoneModalOpen, setIsMilestoneModalOpen] = useState(false);
-    const [selectedTask, setSelectedTask] = useState(null);
+    const [isTaskSlideoverOpen, setIsTaskSlideoverOpen] = useState(false);
+    const [isMilestoneSlideoverOpen, setIsMilestoneSlideoverOpen] = useState(false);
+    const [selectedTaskDetail, setSelectedTaskDetail] = useState(null);
+    const [editingTask, setEditingTask] = useState(null);
+    const [editingMilestone, setEditingMilestone] = useState(null);
 
-    const { data, setData, post, processing, errors, reset } = useForm({
-        title: '',
-        description: '',
-        milestone_id: '',
-        priority: 'medium',
-        status: 'backlog',
-    });
+    const { delete: destroy } = useForm();
 
-    const milestoneForm = useForm({
-        title: '',
-        description: '',
-        deadline: '',
-        status: 'active',
-    });
-
-    const handleCreateTask = (e) => {
-        e.preventDefault();
-        post(`/admin/projects/${project.id}/tasks`, {
-            onSuccess: () => {
-                setIsModalOpen(false);
-                reset();
-            },
-        });
+    const openCreateTask = () => {
+        setEditingTask(null);
+        setIsTaskSlideoverOpen(true);
     };
 
-    const handleCreateMilestone = (e) => {
-        e.preventDefault();
-        milestoneForm.post(`/admin/projects/${project.id}/milestones`, {
-            onSuccess: () => {
-                setIsMilestoneModalOpen(false);
-                milestoneForm.reset();
-            },
-        });
+    const openEditTask = (task) => {
+        setEditingTask(task);
+        setIsTaskSlideoverOpen(true);
     };
 
-    window.setSelectedTask = (task) => setSelectedTask(task);
+    const openCreateMilestone = () => {
+        setEditingMilestone(null);
+        setIsMilestoneSlideoverOpen(true);
+    };
+
+    const openEditMilestone = (milestone) => {
+        setEditingMilestone(milestone);
+        setIsMilestoneSlideoverOpen(true);
+    };
+
+    const deleteTask = (taskId) => {
+        if (confirm('Decommission task objective? Protocol data will be expunged.')) {
+            destroy(`/admin/tasks/${taskId}`, { 
+                preserveScroll: true,
+                onSuccess: () => setSelectedTaskDetail(null)
+             });
+        }
+    };
+
+    window.setSelectedTask = (task) => setSelectedTaskDetail(task);
 
     useEffect(() => {
         setTasks(initialTasks);
@@ -285,10 +298,10 @@ export default function Kanban({ project, milestones, tasks: initialTasks, allPr
 
     return (
         <DashboardLayout>
-            <Head title={`Kanban - ${project.name}`} />
+            <Head title={`Tasks - ${project.name}`} />
 
             <div className="space-y-8 h-full flex flex-col">
-                <header className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <header className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div>
                         <div className="flex items-center gap-3 mb-2">
                             <h1 className="text-2xl font-bold font-creato uppercase tracking-tight">{project.name}</h1>
@@ -297,31 +310,11 @@ export default function Kanban({ project, milestones, tasks: initialTasks, allPr
                             </span>
                         </div>
                         <p className="text-white/40 font-azeret text-xs uppercase tracking-widest">
-                            Client: {project.client.company_name} — Stage: {project.status}
+                            Client: {project.client?.company_name || 'Internal'} — Stage: {project.status}
                         </p>
-                    </div>
-
-                    <div className="flex-1 flex items-center justify-center gap-4 overflow-x-auto px-4 no-scrollbar">
-                        {milestones.map(m => {
-                            const milestoneTasks = tasks.filter(t => t.milestone_id === m.id);
-                            const doneCount = milestoneTasks.filter(t => t.status === 'done').length;
-                            const progress = milestoneTasks.length > 0 ? Math.round((doneCount / milestoneTasks.length) * 100) : 0;
-                            
-                            return (
-                                <div key={m.id} className="min-w-[140px] bg-white/2 border border-white/5 p-3 rounded-2xl space-y-2 group hover:border-[#FF6B00]/20 transition-all">
-                                    <div className="flex items-center justify-between gap-2">
-                                        <span className="text-[9px] font-bold truncate text-white/70">{m.title}</span>
-                                        <span className="text-[8px] font-azeret text-[#FF6B00]">{progress}%</span>
-                                    </div>
-                                    <div className="w-full h-1 bg-white/5 rounded-full overflow-hidden">
-                                        <div 
-                                            className="h-full bg-[#FF6B00] transition-all duration-1000" 
-                                            style={{ width: `${progress}%` }}
-                                        />
-                                    </div>
-                                </div>
-                            );
-                        })}
+                        <div className="mt-4">
+                            <ProjectTabs projectId={project.id} />
+                        </div>
                     </div>
 
                     <div className="flex items-center gap-3">
@@ -334,7 +327,7 @@ export default function Kanban({ project, milestones, tasks: initialTasks, allPr
                                 {allProjects.map(p => (
                                     <Link
                                         key={p.id}
-                                        href={`/admin/projects/${p.id}/kanban`}
+                                        href={`/admin/projects/${p.id}/tasks`}
                                         className={`block w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition-colors font-azeret text-[10px] uppercase tracking-widest ${p.id === project.id ? 'text-[#FF6B00] bg-[#FF6B00]/5' : 'text-white/60'}`}
                                     >
                                         {p.name}
@@ -343,14 +336,14 @@ export default function Kanban({ project, milestones, tasks: initialTasks, allPr
                             </div>
                         </div>
                         <button 
-                            onClick={() => setIsMilestoneModalOpen(true)}
+                            onClick={openCreateMilestone}
                             className="bg-white/5 border border-white/10 px-4 py-2 rounded-xl font-azeret text-[10px] uppercase tracking-widest font-bold flex items-center gap-2 hover:bg-white/10 hover:text-white transition-all"
                         >
                             <Target className="w-4 h-4 text-white/40" />
                             Milestones
                         </button>
                         <button 
-                            onClick={() => setIsModalOpen(true)}
+                            onClick={openCreateTask}
                             className="bg-[#FF6B00] text-white px-4 py-2 rounded-xl font-azeret text-[10px] uppercase tracking-widest font-bold flex items-center gap-2 hover:bg-[#FF8533] transition-all"
                         >
                             <Plus className="w-4 h-4" />
@@ -358,6 +351,53 @@ export default function Kanban({ project, milestones, tasks: initialTasks, allPr
                         </button>
                     </div>
                 </header>
+
+                <div className="flex items-center justify-start gap-6 overflow-x-auto pb-4 no-scrollbar scroll-smooth border-b border-white/5">
+                    {milestones.map(m => {
+                        const milestoneTasks = tasks.filter(t => t.milestone_id === m.id);
+                        const doneCount = milestoneTasks.filter(t => t.status === 'done').length;
+                        const progress = milestoneTasks.length > 0 ? Math.round((doneCount / milestoneTasks.length) * 100) : 0;
+                        
+                        return (
+                                <div 
+                                    key={m.id} 
+                                    onClick={() => setSelectedMilestoneId(prev => prev === m.id ? null : m.id)}
+                                    className={`min-w-[200px] border p-4 rounded-2xl relative group transition-all duration-500 cursor-pointer ${
+                                        selectedMilestoneId === m.id 
+                                            ? 'bg-[#FF6B00]/10 border-[#FF6B00] shadow-[0_0_20px_rgba(255,107,0,0.1)]' 
+                                            : 'bg-[#0A0A0A] border-white/5 hover:border-[#FF6B00]/30 hover:bg-white/5'
+                                    }`}
+                                >
+                                    <div className={`absolute inset-0 bg-linear-to-br from-[#FF6B00]/5 to-transparent transition-opacity rounded-2xl ${selectedMilestoneId === m.id ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`} />
+                                    
+                                    <div className="relative space-y-3">
+                                        <div className="flex items-center justify-between gap-3">
+                                            <div className="flex flex-col min-w-0" onClick={() => openEditMilestone(m)}>
+                                                <span className={`text-sm font-bold truncate transition-colors uppercase tracking-tight ${selectedMilestoneId === m.id ? 'text-[#FF6B00]' : 'text-white/90 group-hover:text-white'}`}>{m.title}</span>
+                                                <span className="text-[9px] font-azeret text-white/30 uppercase tracking-widest">Milestone</span>
+                                            </div>
+                                            <span className="text-xs font-azeret font-bold text-[#FF6B00] tabular-nums">{progress}%</span>
+                                        </div>
+
+                                        <div className="space-y-1.5">
+                                            <div className="w-full h-1.5 bg-white/5 rounded-full overflow-hidden p-px">
+                                                <div 
+                                                    className="h-full bg-[#FF6B00] bg-linear-to-r from-[#FF6B00] to-[#FF8533] rounded-full transition-all duration-1000 relative" 
+                                                    style={{ width: `${progress}%` }}
+                                                >
+                                                    <div className={`absolute inset-0 bg-white/20 ${selectedMilestoneId === m.id ? 'animate-pulse' : 'opacity-0 group-hover:opacity-100 transition-opacity'}`} />
+                                                </div>
+                                            </div>
+                                            <div className="flex justify-between text-[9px] font-azeret text-white/30 uppercase tracking-widest">
+                                                <span>{doneCount} TASKS</span>
+                                                <span>{milestoneTasks.length} TOTAL</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                        );
+                    })}
+                </div>
 
                 <DndContext 
                     sensors={sensors}
@@ -377,9 +417,18 @@ export default function Kanban({ project, milestones, tasks: initialTasks, allPr
                                     color={column.color}
                                     tasks={tasksByStatus[column.id] || []}
                                 >
-                                    {tasksByStatus[column.id]?.map((task) => (
-                                        <SortableTaskCard key={task.id} task={task} />
-                                    ))}
+                                    {tasksByStatus[column.id]?.map((task) => {
+                                        const isHighlighted = selectedMilestoneId === task.milestone_id;
+                                        const isDimmed = selectedMilestoneId !== null && selectedMilestoneId !== task.milestone_id;
+                                        return (
+                                            <SortableTaskCard 
+                                                key={task.id} 
+                                                task={task} 
+                                                isHighlighted={isHighlighted}
+                                                isDimmed={isDimmed}
+                                            />
+                                        );
+                                    })}
                                 </KanbanColumn>
                             ))}
                         </div>
@@ -414,218 +463,59 @@ export default function Kanban({ project, milestones, tasks: initialTasks, allPr
                     </DragOverlay>
                 </DndContext>
 
-                {/* New Task Modal */}
-                {isModalOpen && (
-                    <div className="fixed inset-0 z-100 flex items-center justify-center p-4 sm:p-6">
-                        <div 
-                            className="absolute inset-0 bg-[#050505]/90 backdrop-blur-xl transition-opacity animate-in fade-in duration-300"
-                            onClick={() => setIsModalOpen(false)}
-                        ></div>
-                        
-                        <div className="relative w-full max-w-xl bg-[#0D0D0D] border border-white/10 rounded-[32px] shadow-2xl overflow-hidden animate-in zoom-in-95 fade-in duration-300">
-                            <div className="absolute top-0 left-0 w-full h-1 bg-linear-to-r from-transparent via-[#FF6B00] to-transparent opacity-50"></div>
-                            
-                            <form onSubmit={handleCreateTask} className="p-8 space-y-6">
-                                <div className="flex items-center justify-between">
-                                    <div className="flex items-center gap-3">
-                                        <div className="w-10 h-10 rounded-2xl bg-[#FF6B00]/10 flex items-center justify-center border border-[#FF6B00]/20">
-                                            <Plus className="w-5 h-5 text-[#FF6B00]" />
-                                        </div>
-                                        <div>
-                                            <h2 className="text-xl font-bold font-creato uppercase tracking-tight">Create New Task</h2>
-                                            <p className="text-[10px] font-azeret text-white/40 uppercase tracking-widest">Project: {project.name}</p>
-                                        </div>
-                                    </div>
-                                    <button 
-                                        type="button"
-                                        onClick={() => setIsModalOpen(false)}
-                                        className="w-10 h-10 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10 text-white/40 hover:text-white hover:bg-white/10 transition-all"
-                                    >
-                                        <X className="w-5 h-5" />
-                                    </button>
-                                </div>
-
-                                <div className="space-y-4">
-                                    <div className="space-y-2">
-                                        <label className="text-[10px] font-azeret text-white/30 uppercase tracking-[0.2em] px-1">Task Title</label>
-                                        <input 
-                                            type="text"
-                                            value={data.title}
-                                            onChange={e => setData('title', e.target.value)}
-                                            placeholder="What needs to be done?"
-                                            className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-sm focus:outline-none focus:border-[#FF6B00]/50 focus:ring-1 focus:ring-[#FF6B00]/50 transition-all placeholder:text-white/10"
-                                            required
-                                        />
-                                        {errors.title && <p className="text-red-400 text-[10px] px-1">{errors.title}</p>}
-                                    </div>
-
-                                    <div className="space-y-2">
-                                        <label className="text-[10px] font-azeret text-white/30 uppercase tracking-[0.2em] px-1">Description</label>
-                                        <textarea 
-                                            value={data.description}
-                                            onChange={e => setData('description', e.target.value)}
-                                            placeholder="Detailed instructions..."
-                                            className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-sm focus:outline-none focus:border-[#FF6B00]/50 focus:ring-1 focus:ring-[#FF6B00]/50 transition-all min-h-[120px] resize-none placeholder:text-white/10"
-                                        ></textarea>
-                                    </div>
-
-                                    <div className="grid grid-cols-2 gap-4">
-                                        <div className="space-y-2">
-                                            <label className="text-[10px] font-azeret text-white/30 uppercase tracking-[0.2em] px-1 text-xs">Priority</label>
-                                            <select 
-                                                value={data.priority}
-                                                onChange={e => setData('priority', e.target.value)}
-                                                className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-[#FF6B00]/50 transition-all appearance-none cursor-pointer"
-                                            >
-                                                <option value="low" className="bg-[#0D0D0D]">Low</option>
-                                                <option value="medium" className="bg-[#0D0D0D]">Medium</option>
-                                                <option value="high" className="bg-[#0D0D0D]">High</option>
-                                                <option value="urgent" className="bg-[#0D0D0D]">Urgent</option>
-                                            </select>
-                                        </div>
-
-                                        <div className="space-y-2">
-                                            <label className="text-[10px] font-azeret text-white/30 uppercase tracking-[0.2em] px-1 text-xs">Milestone</label>
-                                            <select 
-                                                value={data.milestone_id}
-                                                onChange={e => setData('milestone_id', e.target.value)}
-                                                className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-[#FF6B00]/50 transition-all appearance-none cursor-pointer"
-                                            >
-                                                <option value="" className="bg-[#0D0D0D]">No Milestone</option>
-                                                {milestones.map(m => (
-                                                    <option key={m.id} value={m.id} className="bg-[#0D0D0D]">{m.title}</option>
-                                                ))}
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div className="flex items-center gap-3 pt-4">
-                                    <button 
-                                        type="button"
-                                        onClick={() => setIsModalOpen(false)}
-                                        className="flex-1 bg-white/5 border border-white/10 text-white/40 py-4 rounded-2xl font-azeret text-[10px] uppercase tracking-widest font-bold hover:bg-white/10 hover:text-white transition-all"
-                                    >
-                                        Cancel
-                                    </button>
-                                    <button 
-                                        type="submit"
-                                        disabled={processing}
-                                        className="flex-2 bg-[#FF6B00] text-white py-4 rounded-2xl font-azeret text-[10px] uppercase tracking-widest font-bold hover:bg-[#FF8533] shadow-xl shadow-[#FF6B00]/20 disabled:opacity-50 transition-all"
-                                    >
-                                        {processing ? 'Creating...' : 'Launch Task'}
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
+                <Slideover 
+                    show={isTaskSlideoverOpen} 
+                    onClose={() => setIsTaskSlideoverOpen(false)} 
+                    title={editingTask ? "Refine Objective" : "Deploy New Objective"}
+                    maxWidth="2xl"
+                >
+                    <div className="space-y-1 mb-8">
+                        <p className="text-[#FF6B00] font-azeret text-[10px] uppercase tracking-widest">Field Operations Protocol</p>
+                        <p className="text-white/40 text-[10px] font-azeret uppercase tracking-widest leading-relaxed">
+                            {editingTask 
+                                ? "Updating task parameters. Synchronizing field data with core mission objectives."
+                                : "Initializing new task objective. Define procedural parameters for field execution."
+                            }
+                        </p>
                     </div>
-                )}
-                {/* New Milestone Modal */}
-                {isMilestoneModalOpen && (
-                    <div className="fixed inset-0 z-100 flex items-center justify-center p-4 sm:p-6">
-                        <div 
-                            className="absolute inset-0 bg-[#050505]/90 backdrop-blur-xl transition-opacity animate-in fade-in duration-300"
-                            onClick={() => setIsMilestoneModalOpen(false)}
-                        ></div>
-                        
-                        <div className="relative w-full max-w-xl bg-[#0D0D0D] border border-white/10 rounded-[32px] shadow-2xl overflow-hidden animate-in zoom-in-95 fade-in duration-300">
-                            <div className="absolute top-0 left-0 w-full h-1 bg-linear-to-r from-transparent via-[#FF6B00] to-transparent opacity-50"></div>
-                            
-                            <form onSubmit={handleCreateMilestone} className="p-8 space-y-6">
-                                <div className="flex items-center justify-between">
-                                    <div className="flex items-center gap-3">
-                                        <div className="w-10 h-10 rounded-2xl bg-[#FF6B00]/10 flex items-center justify-center border border-[#FF6B00]/20">
-                                            <Target className="w-5 h-5 text-[#FF6B00]" />
-                                        </div>
-                                        <div>
-                                            <h2 className="text-xl font-bold font-creato uppercase tracking-tight">Create Milestone</h2>
-                                            <p className="text-[10px] font-azeret text-white/40 uppercase tracking-widest">Project: {project.name}</p>
-                                        </div>
-                                    </div>
-                                    <button 
-                                        type="button"
-                                        onClick={() => setIsMilestoneModalOpen(false)}
-                                        className="w-10 h-10 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10 text-white/40 hover:text-white hover:bg-white/10 transition-all"
-                                    >
-                                        <X className="w-5 h-5" />
-                                    </button>
-                                </div>
+                    
+                    <TaskForm 
+                        project={project}
+                        task={editingTask}
+                        milestones={milestones}
+                        onSuccess={() => setIsTaskSlideoverOpen(false)} 
+                    />
+                </Slideover>
 
-                                <div className="space-y-4">
-                                    <div className="space-y-2">
-                                        <label className="text-[10px] font-azeret text-white/30 uppercase tracking-[0.2em] px-1">Milestone Title</label>
-                                        <input 
-                                            type="text"
-                                            value={milestoneForm.data.title}
-                                            onChange={e => milestoneForm.setData('title', e.target.value)}
-                                            placeholder="e.g. Phase 1: Foundation"
-                                            className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-sm focus:outline-none focus:border-[#FF6B00]/50 focus:ring-1 focus:ring-[#FF6B00]/50 transition-all placeholder:text-white/10"
-                                            required
-                                        />
-                                    </div>
-
-                                    <div className="space-y-2">
-                                        <label className="text-[10px] font-azeret text-white/30 uppercase tracking-[0.2em] px-1">Description</label>
-                                        <textarea 
-                                            value={milestoneForm.data.description}
-                                            onChange={e => milestoneForm.setData('description', e.target.value)}
-                                            placeholder="Scope of this milestone..."
-                                            className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-sm focus:outline-none focus:border-[#FF6B00]/50 focus:ring-1 focus:ring-[#FF6B00]/50 transition-all min-h-[100px] resize-none placeholder:text-white/10"
-                                        ></textarea>
-                                    </div>
-
-                                    <div className="grid grid-cols-2 gap-4">
-                                        <div className="space-y-2">
-                                            <label className="text-[10px] font-azeret text-white/30 uppercase tracking-[0.2em] px-1">Deadline</label>
-                                            <input 
-                                                type="date"
-                                                value={milestoneForm.data.deadline}
-                                                onChange={e => milestoneForm.setData('deadline', e.target.value)}
-                                                className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-[#FF6B00]/50 transition-all appearance-none cursor-pointer text-white/60"
-                                            />
-                                        </div>
-
-                                        <div className="space-y-2">
-                                            <label className="text-[10px] font-azeret text-white/30 uppercase tracking-[0.2em] px-1">Initial Status</label>
-                                            <select 
-                                                value={milestoneForm.data.status}
-                                                onChange={e => milestoneForm.setData('status', e.target.value)}
-                                                className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-[#FF6B00]/50 transition-all appearance-none cursor-pointer"
-                                            >
-                                                <option value="planned" className="bg-[#0D0D0D]">Planned</option>
-                                                <option value="active" className="bg-[#0D0D0D]">Active</option>
-                                                <option value="completed" className="bg-[#0D0D0D]">Completed</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div className="flex items-center gap-3 pt-4">
-                                    <button 
-                                        type="button"
-                                        onClick={() => setIsMilestoneModalOpen(false)}
-                                        className="flex-1 bg-white/5 border border-white/10 text-white/40 py-4 rounded-2xl font-azeret text-[10px] uppercase tracking-widest font-bold hover:bg-white/10 hover:text-white transition-all"
-                                    >
-                                        Cancel
-                                    </button>
-                                    <button 
-                                        type="submit"
-                                        disabled={milestoneForm.processing}
-                                        className="flex-2 bg-[#FF6B00] text-white py-4 rounded-2xl font-azeret text-[10px] uppercase tracking-widest font-bold hover:bg-[#FF8533] shadow-xl shadow-[#FF6B00]/20 disabled:opacity-50 transition-all"
-                                    >
-                                        {milestoneForm.processing ? 'Creating...' : 'Create Milestone'}
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
+                <Slideover 
+                    show={isMilestoneSlideoverOpen} 
+                    onClose={() => setIsMilestoneSlideoverOpen(false)} 
+                    title={editingMilestone ? "Phase Synchronization" : "Infrastructure Establishment"}
+                    maxWidth="2xl"
+                >
+                    <div className="space-y-1 mb-8">
+                        <p className="text-[#FF6B00] font-azeret text-[10px] uppercase tracking-widest">Strategic Phase Protocol</p>
+                        <p className="text-white/40 text-[10px] font-azeret uppercase tracking-widest leading-relaxed">
+                            {editingMilestone 
+                                ? "Updating strategic phase parameters. Adjusting infrastructure deadlines."
+                                : "Establishing new strategic infrastructure milestone. Define core deliverables."
+                            }
+                        </p>
                     </div>
-                )}
-                {/* Task Detail Modal */}
-                {selectedTask && (
+                    
+                    <MilestoneForm 
+                        project={project}
+                        milestone={editingMilestone}
+                        onSuccess={() => setIsMilestoneSlideoverOpen(false)} 
+                    />
+                </Slideover>
+
+                {/* Task Detail Modal (Keep as modal but update with Slideover integration) */}
+                {selectedTaskDetail && (
                     <div className="fixed inset-0 z-100 flex items-center justify-center p-4 sm:p-6">
                         <div 
                             className="absolute inset-0 bg-[#050505]/95 backdrop-blur-2xl transition-opacity animate-in fade-in duration-500"
-                            onClick={() => setSelectedTask(null)}
+                            onClick={() => setSelectedTaskDetail(null)}
                         ></div>
                         
                         <div className="relative w-full max-w-4xl max-h-[90vh] bg-[#0D0D0D] border border-white/10 rounded-[40px] shadow-2xl overflow-hidden flex flex-col animate-in slide-in-from-bottom-8 fade-in duration-500">
@@ -635,25 +525,39 @@ export default function Kanban({ project, milestones, tasks: initialTasks, allPr
                             <div className="p-8 border-b border-white/5 flex items-start justify-between bg-white/2">
                                 <div className="flex items-start gap-4">
                                     <div className={`mt-1 w-3 h-3 rounded-full shadow-[0_0_12px] animate-pulse ${
-                                        selectedTask.priority === 'urgent' ? 'bg-red-500 shadow-red-500/50' :
-                                        selectedTask.priority === 'high' ? 'bg-[#FF6B00] shadow-[#FF6B00]/50' :
-                                        selectedTask.priority === 'medium' ? 'bg-blue-400 shadow-blue-400/50' : 'bg-white/20 shadow-white/10'
+                                        selectedTaskDetail.priority === 'urgent' ? 'bg-red-500 shadow-red-500/50' :
+                                        selectedTaskDetail.priority === 'high' ? 'bg-[#FF6B00] shadow-[#FF6B00]/50' :
+                                        selectedTaskDetail.priority === 'medium' ? 'bg-blue-400 shadow-blue-400/50' : 'bg-white/20 shadow-white/10'
                                     }`} />
                                     <div className="space-y-1">
                                         <div className="flex items-center gap-3 text-[10px] font-azeret uppercase tracking-widest text-white/30">
                                             <span>{project.name}</span>
                                             <span className="w-1 h-1 rounded-full bg-white/10"></span>
-                                            <span className="text-[#FF6B00]">{selectedTask.milestone?.title || 'No Milestone'}</span>
+                                            <span className="text-[#FF6B00]">{selectedTaskDetail.milestone?.title || 'No Milestone'}</span>
                                         </div>
-                                        <h2 className="text-2xl font-bold font-creato uppercase tracking-tight pr-8">{selectedTask.title}</h2>
+                                        <h2 className="text-2xl font-bold font-creato uppercase tracking-tight pr-8">{selectedTaskDetail.title}</h2>
                                     </div>
                                 </div>
-                                <button 
-                                    onClick={() => setSelectedTask(null)}
-                                    className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10 text-white/40 hover:text-white hover:bg-white/10 transition-all group"
-                                >
-                                    <X className="w-6 h-6 group-hover:rotate-90 transition-transform duration-300" />
-                                </button>
+                                <div className="flex items-center gap-2">
+                                    <button 
+                                        onClick={() => openEditTask(selectedTaskDetail)}
+                                        className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10 text-white/40 hover:text-[#FF6B00] hover:bg-white/10 transition-all transition-all"
+                                    >
+                                        <Pencil className="w-5 h-5" />
+                                    </button>
+                                    <button 
+                                        onClick={() => deleteTask(selectedTaskDetail.id)}
+                                        className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10 text-white/40 hover:text-red-500 hover:bg-red-500/10 transition-all"
+                                    >
+                                        <Trash2 className="w-5 h-5" />
+                                    </button>
+                                    <button 
+                                        onClick={() => setSelectedTaskDetail(null)}
+                                        className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10 text-white/40 hover:text-white hover:bg-white/10 transition-all group"
+                                    >
+                                        <X className="w-6 h-6 group-hover:rotate-90 transition-transform duration-300" />
+                                    </button>
+                                </div>
                             </div>
 
                             <div className="flex-1 overflow-y-auto p-8 custom-scrollbar">
@@ -667,21 +571,21 @@ export default function Kanban({ project, milestones, tasks: initialTasks, allPr
                                             </div>
                                             <div className="bg-white/3 border border-white/5 p-6 rounded-3xl">
                                                 <p className="text-sm text-white/70 leading-relaxed whitespace-pre-wrap">
-                                                    {selectedTask.description || 'No description provided.'}
+                                                    {selectedTaskDetail.description || 'No description provided.'}
                                                 </p>
                                             </div>
                                         </section>
 
                                         {/* Git Intelligence Section */}
-                                        {(selectedTask.commits?.length > 0 || selectedTask.pullRequests?.length > 0) && (
+                                        {(selectedTaskDetail.commits?.length > 0 || selectedTaskDetail.pullRequests?.length > 0) && (
                                             <section className="space-y-4">
                                                 <div className="flex items-center gap-2 text-[#FF6B00]">
                                                     <Github className="w-4 h-4" />
                                                     <h3 className="font-azeret text-[10px] uppercase tracking-widest font-bold">Git Intelligence</h3>
                                                 </div>
                                                 <div className="grid gap-4">
-                                                    {selectedTask.pullRequests?.map(pr => (
-                                                        <a key={pr.id} href={pr.url} target="_blank" className="flex items-center justify-between p-4 bg-purple-500/5 border border-purple-500/10 rounded-2xl group hover:bg-purple-500/10 transition-all">
+                                                    {selectedTaskDetail.pullRequests?.map(pr => (
+                                                        <a key={pr.id} href={pr.url} target="_blank" rel="noreferrer" className="flex items-center justify-between p-4 bg-purple-500/5 border border-purple-500/10 rounded-2xl group hover:bg-purple-500/10 transition-all">
                                                             <div className="flex items-center gap-4">
                                                                 <GitBranch className="w-5 h-5 text-purple-400" />
                                                                 <div>
@@ -692,7 +596,7 @@ export default function Kanban({ project, milestones, tasks: initialTasks, allPr
                                                             <ExternalLink className="w-4 h-4 text-white/0 group-hover:text-white/20 transition-all" />
                                                         </a>
                                                     ))}
-                                                    {selectedTask.commits?.map(commit => (
+                                                    {selectedTaskDetail.commits?.map(commit => (
                                                         <div key={commit.id} className="flex items-center justify-between p-4 bg-blue-500/5 border border-blue-500/10 rounded-2xl">
                                                             <div className="flex items-center gap-4">
                                                                 <Activity className="w-5 h-5 text-blue-400" />
@@ -714,7 +618,7 @@ export default function Kanban({ project, milestones, tasks: initialTasks, allPr
                                                 <h3 className="font-azeret text-[10px] uppercase tracking-widest font-bold">Activity Log</h3>
                                             </div>
                                             <div className="space-y-6 pl-4 border-l border-white/5">
-                                                {selectedTask.activities?.map((activity, idx) => (
+                                                {selectedTaskDetail.activities?.map((activity) => (
                                                     <div key={activity.id} className="relative">
                                                         <div className="absolute -left-[21px] top-0 w-4 h-4 rounded-full bg-[#0D0D0D] border-2 border-white/10 flex items-center justify-center">
                                                             <div className="w-1.5 h-1.5 rounded-full bg-[#FF6B00]" />
@@ -741,12 +645,12 @@ export default function Kanban({ project, milestones, tasks: initialTasks, allPr
                                                 <label className="text-[10px] font-azeret text-white/30 uppercase tracking-widest font-bold">Assignee</label>
                                                 <div className="flex items-center gap-3">
                                                     <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10">
-                                                        {selectedTask.assignee?.avatar ? (
-                                                            <img src={selectedTask.assignee.avatar} className="w-full h-full rounded-full" />
+                                                        {selectedTaskDetail.assignee?.avatar ? (
+                                                            <img src={selectedTaskDetail.assignee.avatar} alt={selectedTaskDetail.assignee.name} className="w-full h-full rounded-full" />
                                                         ) : <User className="w-5 h-5 text-white/40" />}
                                                     </div>
                                                     <div>
-                                                        <p className="text-sm font-bold">{selectedTask.assignee?.name || 'Unassigned'}</p>
+                                                        <p className="text-sm font-bold">{selectedTaskDetail.assignee?.name || 'Unassigned'}</p>
                                                         <p className="text-[10px] font-azeret text-white/30 uppercase tracking-widest">Team Member</p>
                                                     </div>
                                                 </div>
@@ -759,7 +663,7 @@ export default function Kanban({ project, milestones, tasks: initialTasks, allPr
                                                         S
                                                     </div>
                                                     <div>
-                                                        <p className="text-sm font-bold uppercase tracking-wider">{selectedTask.status.replace('_', ' ')}</p>
+                                                        <p className="text-sm font-bold uppercase tracking-wider">{selectedTaskDetail.status.replace('_', ' ')}</p>
                                                         <p className="text-[10px] font-azeret text-white/30 uppercase tracking-widest">Current Stage</p>
                                                     </div>
                                                 </div>
@@ -770,13 +674,13 @@ export default function Kanban({ project, milestones, tasks: initialTasks, allPr
                                                 <div className="flex items-center gap-3">
                                                     <div className="w-10 h-10 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10">
                                                         <div className={`w-3 h-3 rounded-full ${
-                                                            selectedTask.priority === 'urgent' ? 'bg-red-500' :
-                                                            selectedTask.priority === 'high' ? 'bg-[#FF6B00]' :
-                                                            selectedTask.priority === 'medium' ? 'bg-blue-400' : 'bg-white/20'
+                                                            selectedTaskDetail.priority === 'urgent' ? 'bg-red-500' :
+                                                            selectedTaskDetail.priority === 'high' ? 'bg-[#FF6B00]' :
+                                                            selectedTaskDetail.priority === 'medium' ? 'bg-blue-400' : 'bg-white/20'
                                                         }`} />
                                                     </div>
                                                     <div>
-                                                        <p className="text-sm font-bold uppercase tracking-wider">{selectedTask.priority}</p>
+                                                        <p className="text-sm font-bold uppercase tracking-wider">{selectedTaskDetail.priority}</p>
                                                         <p className="text-[10px] font-azeret text-white/30 uppercase tracking-widest">Priority Level</p>
                                                     </div>
                                                 </div>

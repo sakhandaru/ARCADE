@@ -12,6 +12,8 @@ class PayrollSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        \App\Models\Payroll::factory()
+            ->count(10)
+            ->create();
     }
 }

@@ -2,7 +2,7 @@ import Footer from "@/components/layout/Footer";
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-white dark:bg-black text-black dark:text-white">
+    <main className="min-h-screen bg-white text-black">
       <div className="pt-40 pb-20 px-6 max-w-[1440px] mx-auto">
         <div className="mb-32">
           <h1 className="text-6xl md:text-9xl font-creato font-black mb-10 tracking-tighter mix-blend-difference">
@@ -25,7 +25,7 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          <div className="flex flex-col gap-8 font-azeret text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed md:pt-4">
+          <div className="flex flex-col gap-8 font-azeret text-lg text-neutral-600 leading-relaxed md:pt-4">
             <p>
               Di dunia yang bising dengan buzzword teknologi—AI, Blockchain,
               Web3—mudah untuk tersesat. Banyak bisnis membangun solusi untuk
@@ -43,7 +43,7 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="border-t border-black/10 dark:border-white/10 pt-20">
+        <div className="border-t border-black/10 pt-20">
           <h2 className="text-3xl font-creato font-bold mb-12">Our Values</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
             {[

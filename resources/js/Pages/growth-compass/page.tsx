@@ -24,12 +24,12 @@ export default function GrowthCompassPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-white dark:bg-black text-black dark:text-white">
+    <main className="min-h-screen bg-white text-black">
       <div className="pt-32 pb-20 px-6 max-w-[1440px] mx-auto">
         <h1 className="text-5xl md:text-8xl font-creato font-black mb-10 text-center">
           Growth Compass API
         </h1>
-        <p className="text-center font-azeret text-lg max-w-2xl mx-auto mb-20 text-neutral-600 dark:text-neutral-400">
+        <p className="text-center font-azeret text-lg max-w-2xl mx-auto mb-20 text-neutral-600">
           Sebuah framework berpikir untuk memetakan di mana posisi bisnis Anda
           saat ini, dan apa fokus teknologi yang tepat.
         </p>
@@ -39,7 +39,7 @@ export default function GrowthCompassPage() {
             <Link
               key={stage.slug}
               href={`/growth-compass/${stage.slug}`}
-              className="group relative overflow-hidden bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-10 flex flex-col justify-between aspect-[3/4] hover:border-black dark:hover:border-white transition-colors"
+              className="group relative overflow-hidden bg-neutral-50 border border-neutral-200 rounded-2xl p-10 flex flex-col justify-between aspect-[3/4] hover:border-black transition-colors"
             >
               <div>
                 <span
@@ -55,7 +55,7 @@ export default function GrowthCompassPage() {
                 </p>
               </div>
               <div className="flex justify-end">
-                <div className="w-12 h-12 rounded-full border border-black/20 dark:border-white/20 flex items-center justify-center group-hover:bg-black group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-black transition-all">
+                <div className="w-12 h-12 rounded-full border border-black/20 flex items-center justify-center group-hover:bg-black group-hover:text-white transition-all">
                   →
                 </div>
               </div>

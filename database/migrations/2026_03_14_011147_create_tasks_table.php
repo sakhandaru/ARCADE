@@ -20,6 +20,7 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->string('status')->default('backlog'); // backlog, ready, in_progress, review, testing, done, blocked
             $table->string('priority')->default('medium'); // low, medium, high, urgent
+            $table->date('deadline')->nullable();
             $table->timestamps();
         });
     }

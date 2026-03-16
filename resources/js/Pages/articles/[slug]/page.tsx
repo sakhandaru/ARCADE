@@ -23,18 +23,18 @@ export default async function ArticleDetailPage({
   }
 
   return (
-    <main className="min-h-screen bg-white dark:bg-black text-black dark:text-white">
+    <main className="min-h-screen bg-white text-black">
       <article className="pt-40 pb-20 px-6 max-w-[1440px] mx-auto">
         {/* Header */}
         <div className="mb-20">
           <Link
             href="/articles"
-            className="font-azeret text-xs uppercase tracking-widest text-neutral-500 hover:text-black dark:hover:text-white transition-colors mb-8 inline-block"
+            className="font-azeret text-xs uppercase tracking-widest text-neutral-500 hover:text-black transition-colors mb-8 inline-block"
           >
             ← Back to Articles
           </Link>
           <div className="flex flex-col gap-6 md:gap-10">
-            <div className="flex justify-between items-end border-b border-black/10 dark:border-white/10 pb-6">
+            <div className="flex justify-between items-end border-b border-black/10 pb-6">
               <span className="font-azeret text-sm uppercase tracking-widest text-orange-500">
                 {article.category}
               </span>
@@ -45,7 +45,7 @@ export default async function ArticleDetailPage({
             <h1 className="text-4xl md:text-7xl font-creato font-black leading-tight max-w-5xl">
               {article.title}
             </h1>
-            <p className="text-xl md:text-2xl font-azeret text-neutral-600 dark:text-neutral-400 max-w-3xl leading-relaxed">
+            <p className="text-xl md:text-2xl font-azeret text-neutral-600 max-w-3xl leading-relaxed">
               {article.excerpt}
             </p>
           </div>
@@ -66,7 +66,7 @@ export default async function ArticleDetailPage({
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
           <div className="md:col-span-8 md:col-start-3">
             <div
-              className="prose prose-lg dark:prose-invert max-w-none font-azeret leading-relaxed"
+              className="prose prose-lg max-w-none font-azeret leading-relaxed"
               dangerouslySetInnerHTML={{ __html: article.content }}
             />
           </div>

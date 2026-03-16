@@ -2,7 +2,7 @@ import Footer from "@/components/layout/Footer";
 
 export default function OperatePage() {
   return (
-    <main className="min-h-screen bg-white dark:bg-black text-black dark:text-white">
+    <main className="min-h-screen bg-white text-black">
       <div className="pt-40 pb-20 px-6 max-w-[1440px] mx-auto">
         <div className="mb-20">
           <span className="text-green-500 font-azeret text-sm uppercase tracking-widest border border-green-500 px-3 py-1 rounded-full">
@@ -11,7 +11,7 @@ export default function OperatePage() {
           <h1 className="text-6xl md:text-9xl font-creato font-black mt-6 mb-8">
             Operate
           </h1>
-          <p className="font-azeret text-xl md:text-2xl max-w-3xl leading-relaxed text-neutral-600 dark:text-neutral-400">
+          <p className="font-azeret text-xl md:text-2xl max-w-3xl leading-relaxed text-neutral-600">
             Bisnis sudah berjalan, tapi operasional berantakan? Saatnya sistem
             mengambil alih tugas repetitif manusia.
           </p>
@@ -31,7 +31,7 @@ export default function OperatePage() {
               ].map((item, i) => (
                 <li
                   key={i}
-                  className="flex gap-4 items-start font-azeret text-neutral-600 dark:text-neutral-400"
+                  className="flex gap-4 items-start font-azeret text-neutral-600"
                 >
                   <span className="text-red-500">×</span>
                   {item}
@@ -53,7 +53,7 @@ export default function OperatePage() {
               ].map((item, i) => (
                 <li
                   key={i}
-                  className="flex gap-4 items-start font-azeret text-black dark:text-white font-medium"
+                  className="flex gap-4 items-start font-azeret text-black font-medium"
                 >
                   <span className="text-green-500">✓</span>
                   {item}
